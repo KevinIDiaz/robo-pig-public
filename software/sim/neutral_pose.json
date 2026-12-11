@@ -1,0 +1,248 @@
+{
+ "description": "Neutral standing pose found in simulation (leg degrees: 0 = CAD neutral, + = hoof backward)",
+ "model": "robo_pig",
+ "calibration_used": true,
+ "pose_deg": {
+  "FL_hip": -17.75,
+  "FL_knee": 9.0,
+  "FR_hip": -17.75,
+  "FR_knee": 9.0,
+  "RL_hip": 7.5,
+  "RL_knee": 4.75,
+  "RR_hip": 7.5,
+  "RR_knee": 4.75
+ },
+ "metrics": {
+  "pose": {
+   "FL_hip": -17.75,
+   "FL_knee": 9.0,
+   "FR_hip": -17.75,
+   "FR_knee": 9.0,
+   "RL_hip": 7.5,
+   "RL_knee": 4.75,
+   "RR_hip": 7.5,
+   "RR_knee": 4.75
+  },
+  "settled_deg": {
+   "FL_hip": -17.8,
+   "FL_knee": 8.8,
+   "FR_hip": -17.8,
+   "FR_knee": 8.8,
+   "RL_hip": 7.39,
+   "RL_knee": 4.4,
+   "RR_hip": 7.39,
+   "RR_knee": 4.4
+  },
+  "torque_Nm": {
+   "FL_hip": 0.01,
+   "FL_knee": 0.041,
+   "FR_hip": 0.01,
+   "FR_knee": 0.041,
+   "RL_hip": 0.025,
+   "RL_knee": 0.074,
+   "RR_hip": 0.025,
+   "RR_knee": 0.074
+  },
+  "max_torque_pct": 6.8,
+  "mean_torque_pct": 3.5,
+  "stability_margin_mm": 75.6,
+  "tip_angle_deg": 37.3,
+  "headroom_deg": {
+   "FL_hip": 30.7,
+   "FL_knee": 23.6,
+   "FR_hip": 29.5,
+   "FR_knee": 24.3,
+   "RL_hip": 23.3,
+   "RL_knee": 29.4,
+   "RR_hip": 25.1,
+   "RR_knee": 28.8
+  },
+  "belly_mm": 79.1,
+  "body_height_mm": 90.5,
+  "pitch_deg": 0.2,
+  "roll_deg": 0.0,
+  "slip_mm": 0.35,
+  "hoof_below_hip_mm": 103.0,
+  "front_hoof_dx_mm": 24.0,
+  "rear_hoof_dx_mm": -18.0,
+  "ok": true,
+  "score": 52.54,
+  "push_test": {
+   "side": {
+    "max_tilt_deg": 0.2,
+    "upright": true
+   },
+   "forward": {
+    "max_tilt_deg": 0.5,
+    "upright": true
+   }
+  },
+  "tilt_test_deg": {
+   "pitch": 26,
+   "roll": 30
+  }
+ },
+ "cad_neutral_metrics": {
+  "pose": {
+   "FL_hip": 0.0,
+   "FL_knee": 0.0,
+   "FR_hip": 0.0,
+   "FR_knee": 0.0,
+   "RL_hip": 0.0,
+   "RL_knee": 0.0,
+   "RR_hip": 0.0,
+   "RR_knee": 0.0
+  },
+  "settled_deg": {
+   "FL_hip": 0.05,
+   "FL_knee": -0.24,
+   "FR_hip": 0.05,
+   "FR_knee": -0.24,
+   "RL_hip": 0.02,
+   "RL_knee": -0.18,
+   "RR_hip": 0.02,
+   "RR_knee": -0.18
+  },
+  "torque_Nm": {
+   "FL_hip": 0.01,
+   "FL_knee": 0.05,
+   "FR_hip": 0.01,
+   "FR_knee": 0.05,
+   "RL_hip": 0.004,
+   "RL_knee": 0.038,
+   "RR_hip": 0.004,
+   "RR_knee": 0.038
+  },
+  "max_torque_pct": 4.6,
+  "mean_torque_pct": 2.3,
+  "stability_margin_mm": 53.8,
+  "tip_angle_deg": 28.8,
+  "headroom_deg": {
+   "FL_hip": 38.5,
+   "FL_knee": 32.2,
+   "FR_hip": 37.3,
+   "FR_knee": 32.9,
+   "RL_hip": 30.7,
+   "RL_knee": 33.6,
+   "RR_hip": 32.4,
+   "RR_knee": 33.0
+  },
+  "belly_mm": 77.2,
+  "body_height_mm": 88.9,
+  "pitch_deg": 0.01,
+  "roll_deg": 0.0,
+  "slip_mm": 0.0
+ },
+ "pulses_us": {
+  "FL_hip": 1412,
+  "FL_knee": 1556,
+  "FR_hip": 1651,
+  "FR_knee": 1452,
+  "RL_hip": 1486,
+  "RL_knee": 1607,
+  "RR_hip": 1496,
+  "RR_knee": 1478
+ },
+ "runners_up": [
+  {
+   "pose": {
+    "FL_hip": -17.75,
+    "FL_knee": 9.0,
+    "FR_hip": -17.75,
+    "FR_knee": 9.0,
+    "RL_hip": 8.5,
+    "RL_knee": 9.0,
+    "RR_hip": 8.5,
+    "RR_knee": 9.0
+   },
+   "hoof_below_hip_mm": 103.0,
+   "front_hoof_dx_mm": 24.0,
+   "rear_hoof_dx_mm": -24.0,
+   "max_torque_pct": 6.9,
+   "stability_margin_mm": 75.5,
+   "tip_angle_deg": 37.1,
+   "belly_mm": 80.2,
+   "score": 51.49
+  },
+  {
+   "pose": {
+    "FL_hip": -12.25,
+    "FL_knee": 4.5,
+    "FR_hip": -12.25,
+    "FR_knee": 4.5,
+    "RL_hip": 5.5,
+    "RL_knee": 2.25,
+    "RR_hip": 5.5,
+    "RR_knee": 2.25
+   },
+   "hoof_below_hip_mm": 103.0,
+   "front_hoof_dx_mm": 18.0,
+   "rear_hoof_dx_mm": -12.0,
+   "max_torque_pct": 6.9,
+   "stability_margin_mm": 68.9,
+   "tip_angle_deg": 34.9,
+   "belly_mm": 78.3,
+   "score": 51.45
+  },
+  {
+   "pose": {
+    "FL_hip": -12.25,
+    "FL_knee": 4.5,
+    "FR_hip": -12.25,
+    "FR_knee": 4.5,
+    "RL_hip": 7.5,
+    "RL_knee": 4.75,
+    "RR_hip": 7.5,
+    "RR_knee": 4.75
+   },
+   "hoof_below_hip_mm": 103.0,
+   "front_hoof_dx_mm": 18.0,
+   "rear_hoof_dx_mm": -18.0,
+   "max_torque_pct": 7.0,
+   "stability_margin_mm": 70.5,
+   "tip_angle_deg": 35.4,
+   "belly_mm": 79.1,
+   "score": 50.54
+  },
+  {
+   "pose": {
+    "FL_hip": -17.75,
+    "FL_knee": 9.0,
+    "FR_hip": -17.75,
+    "FR_knee": 9.0,
+    "RL_hip": 5.5,
+    "RL_knee": 2.25,
+    "RR_hip": 5.5,
+    "RR_knee": 2.25
+   },
+   "hoof_below_hip_mm": 103.0,
+   "front_hoof_dx_mm": 24.0,
+   "rear_hoof_dx_mm": -12.0,
+   "max_torque_pct": 7.4,
+   "stability_margin_mm": 69.4,
+   "tip_angle_deg": 35.1,
+   "belly_mm": 78.3,
+   "score": 50.28
+  },
+  {
+   "pose": {
+    "FL_hip": -7.75,
+    "FL_knee": 2.25,
+    "FR_hip": -7.75,
+    "FR_knee": 2.25,
+    "RL_hip": 5.5,
+    "RL_knee": 2.25,
+    "RR_hip": 5.5,
+    "RR_knee": 2.25
+   },
+   "hoof_below_hip_mm": 103.0,
+   "front_hoof_dx_mm": 12.0,
+   "rear_hoof_dx_mm": -12.0,
+   "max_torque_pct": 6.5,
+   "stability_margin_mm": 65.3,
+   "tip_angle_deg": 33.5,
+   "belly_mm": 78.4,
+   "score": 50.25
+  }
+ ]
+}

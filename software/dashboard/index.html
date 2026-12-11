@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robo-Pig dev dashboard</title>
+<style>
+/* Robo-Pig development dashboard: 3D sim viewport + bench tools. Web Serial needs Chrome or Edge. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f3f1ee,#121214);--panel:light-dark(#ffffff,#1b1b1f);--sunk:light-dark(#f6f4f1,#141417);
+ --ink:light-dark(#18181b,#ececef);--mute:light-dark(#6b6b72,#9a9aa3);--line:light-dark(#e2dfda,#2c2c33);
+ --pig:#e98aa3;--pig-ink:light-dark(#b4405f,#f3a3b8);--go:#1f8a4c;--warn:#d03a2f;--amber:#c98a00;--focus:#3a7bd5}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand b{font-size:17px;letter-spacing:.2px}.brand span{color:var(--mute)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mute);display:inline-block}
+.pill{display:flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--sunk);font-size:13px}
+.pill.on .dot{background:var(--go)}.pill.hold .dot{background:var(--amber)}
+button{font:inherit;min-height:36px;padding:0 12px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover:not(:disabled){border-color:var(--mute)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.pri{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+button.legs{border-color:var(--amber);color:var(--amber);font-weight:600}
+button.legs:disabled{color:var(--mute);border-color:var(--line)}
+#stop{background:var(--warn);color:#fff;border:0;font-weight:700;min-width:150px;min-height:40px;font-size:15px}
+#stop:disabled{opacity:.35}
+.main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 440px;min-height:0}
+@media(max-width:1000px){.main{grid-template-columns:minmax(0,1fr)}.side{max-height:55vh}}
+.view{position:relative;min-height:0;background:radial-gradient(ellipse at 50% 30%,light-dark(#fbfaf8,#24242a),light-dark(#e9e6e1,#101012))}
+#cv{width:100%;height:100%;display:block}
+.ov{position:absolute;display:flex;gap:6px;align-items:center}
+.tl{top:12px;left:12px}.tr{top:12px;right:12px;flex-direction:column;align-items:flex-end}
+.chip{background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;backdrop-filter:blur(6px)}
+.chip.phys{border-color:var(--pig);color:var(--pig-ink)}
+.chip label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.bar{position:absolute;left:12px;right:12px;bottom:12px;background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:10px;align-items:center;backdrop-filter:blur(8px)}
+.bar input[type=range]{width:100%}
+#tlabel{font-variant-numeric:tabular-nums;color:var(--mute);font-size:12px;white-space:nowrap}
+.hud{position:absolute;right:12px;bottom:68px;background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:230px;font-size:12px;backdrop-filter:blur(8px);display:none}
+.hud .r{display:grid;grid-template-columns:62px minmax(0,1fr) 38px;gap:6px;align-items:center;margin:2px 0}
+.hud .t{height:6px;border-radius:3px;background:var(--sunk);overflow:hidden}.hud .t i{display:block;height:100%;background:var(--pig)}
+.hud .t i.hi{background:var(--warn)}
+.hud .n{text-align:right;font-variant-numeric:tabular-nums}
+.side{background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+nav{display:flex;border-bottom:1px solid var(--line);padding:0 8px}
+nav button{border:0;border-radius:0;background:none;min-height:42px;padding:0 12px;color:var(--mute);border-bottom:2px solid transparent}
+nav button.on{color:var(--ink);border-bottom-color:var(--pig);font-weight:600}
+.tab{display:none;overflow:auto;padding:14px 16px;flex:1}.tab.on{display:block}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--mute);margin:16px 0 8px}
+h3:first-child{margin-top:0}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.mute{color:var(--mute);font-size:12px}.warn{color:var(--warn)}.ok{color:var(--go)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-weight:600;color:var(--mute);font-size:12px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.sel{background:color-mix(in srgb,var(--pig) 16%,transparent)}
+#jt tbody tr{cursor:pointer}
+select,input[type=number],input[type=text]{font:inherit;min-height:32px;padding:0 6px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--sunk);margin:10px 0}
+.card.legs{border-color:color-mix(in srgb,var(--amber) 60%,var(--line))}
+.big{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.05}
+.lim{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.lim div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px}.lim b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.lim button{width:100%;margin-top:4px}
+.sl{display:grid;grid-template-columns:70px minmax(0,1fr) 54px 50px;gap:8px;align-items:center;margin:3px 0}
+.sl input[type=range]{width:100%}
+.sl .v{font-variant-numeric:tabular-nums;text-align:right}.sl .p{font-variant-numeric:tabular-nums;color:var(--mute);text-align:right;font-size:12px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:13px}.kv span:nth-child(odd){color:var(--mute)}
+#log{height:110px;overflow:auto;font:12px/1.4 Consolas,monospace;background:var(--sunk);border-top:1px solid var(--line);padding:8px 12px;white-space:pre-wrap}
+details summary{cursor:pointer;color:var(--mute)}
+ol{margin:6px 0 0 18px;padding:0}li{margin-bottom:3px}
+.notes{font-size:12px;color:var(--amber)}
+.adv{display:none}body.advanced .adv{display:block}body:not(.advanced) #conn,body:not(.advanced) .advchip{display:none}
+.steps{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;text-align:left;padding:14px;min-height:76px;border-radius:12px;border:1px solid var(--line);background:var(--sunk)}
+.step span{grid-row:1/3;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;background:var(--panel);border:1px solid var(--line)}
+.step b{font-size:18px}.step i{font-style:normal;color:var(--mute);font-size:13px}
+.step:not(:disabled){border-color:var(--pig)}.step:not(:disabled) span{background:var(--pig);color:#fff;border-color:var(--pig)}
+.step.done span{background:var(--go);border-color:var(--go)}
+.gostate{margin:14px 0 6px;padding:12px;border-radius:10px;background:var(--sunk);border:1px solid var(--line);font-size:15px}
+.walkopts{display:grid;gap:8px;padding:4px 2px}
+.seg.steer button,.seg.two button{min-height:40px}.seg.steer button.on{border-color:var(--pig);background:color-mix(in srgb,var(--pig) 18%,transparent)}
+.seg.two{grid-template-columns:70px repeat(2,minmax(0,1fr))}
+.seg{display:grid;grid-template-columns:70px repeat(3,minmax(0,1fr));gap:6px;align-items:stretch}
+.seg>span{align-self:center}
+.seg label{border:1px solid var(--line);border-radius:9px;padding:6px 8px;cursor:pointer;background:var(--sunk);display:flex;flex-direction:column}
+.seg label i{font-style:normal;color:var(--mute);font-size:12px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){border-color:var(--pig);background:color-mix(in srgb,var(--pig) 18%,transparent)}
+.seg label:has(input:focus-visible){outline:2px solid var(--focus)}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<header>
+ <div class="brand"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="12" fill="#e98aa3"/><ellipse cx="16" cy="20" rx="5.5" ry="4" fill="#f6c3d0"/><circle cx="14" cy="20" r="1.1" fill="#8a3550"/><circle cx="18" cy="20" r="1.1" fill="#8a3550"/><circle cx="11.5" cy="13.5" r="1.4" fill="#3a1c26"/><circle cx="20.5" cy="13.5" r="1.4" fill="#3a1c26"/><path d="M6 8l4 5-5 1zM26 8l-4 5 5 1z" fill="#e98aa3"/></svg>
+  <b>Robo-Pig</b><span>development dashboard</span></div>
+ <div class="pill" id="bpill"><span class="dot"></span><span id="bstate">Board not connected</span></div>
+ <button id="conn">Connect board</button>
+ <button id="stop" disabled>STOP · Space</button>
+</header>
+<div class="main">
+ <section class="view">
+  <canvas id="cv" aria-label="3D view of the simulated pig"></canvas>
+  <div class="ov tl"><span class="chip" id="mode">Live pose</span><span class="chip" id="imuChip" style="display:none"></span><span class="chip mute" id="loading">Loading model…</span></div>
+  <div class="ov tr">
+   <span class="chip advchip"><label><input type="checkbox" id="ghost"> CAD neutral ghost</label></span>
+   <span class="chip"><label><input type="checkbox" id="follow" checked> Follow body</label></span>
+   <span class="chip advchip"><label><input type="checkbox" id="mirrorBoard" checked> Show what the board holds</label></span>
+  </div>
+  <div class="hud" id="hud"></div>
+  <div class="bar">
+   <button id="play" title="Play / pause">▶</button>
+   <button id="live" title="Back to the live pose">Live</button>
+   <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Playback time">
+   <span id="tlabel">—</span>
+  </div>
+ </section>
+ <aside class="side">
+  <nav><button data-t="go" class="on">Drive</button><button data-t="cal" class="adv">Calibrate</button><button data-t="pose" class="adv">Pose</button><button data-t="anim" class="adv">Animate</button><button data-t="walk" class="adv">Stand &amp; walk</button><label class="mute" style="margin-left:auto;display:flex;gap:6px;align-items:center"><input type="checkbox" id="advanced"> Advanced</label></nav>
+  <div class="tab on" id="t-go">
+   <div class="steps">
+    <button class="step" id="goConn"><span>1</span><b>Connect board</b><i>Pick the board's port (COM6)</i></button>
+    <button class="step" id="goStand" disabled><span>2</span><b>Stand</b><i>The legs move to the standing pose</i></button>
+    <div class="walkopts">
+     <div class="seg" role="radiogroup" aria-label="Walking speed"><span class="mute">Speed</span>
+      <label><input type="radio" name="spd" value="slow" checked><b>Slow</b><i>4 mm/s</i></label>
+      <label><input type="radio" name="spd" value="medium"><b>Medium</b><i>11 mm/s</i></label>
+      <label><input type="radio" name="spd" value="fast"><b>Fast</b><i>18 mm/s</i></label></div>
+     <div class="seg" role="radiogroup" aria-label="How far"><span class="mute">How far</span>
+      <label><input type="radio" name="len" value="2" checked><b>2 strides</b></label>
+      <label><input type="radio" name="len" value="5"><b>5 strides</b></label>
+      <label><input type="radio" name="len" value="0"><b>Until stopped</b></label></div>
+    </div>
+    <button class="step" id="goWalk" disabled><span>3</span><b>Walk</b><i>Walks forward at the speed above, then stands again</i></button>
+    <div class="seg steer" role="group" aria-label="Steering"><span class="mute">Steer</span>
+     <button id="stL" disabled>◀ Left</button><button id="stS" class="on" disabled>Straight</button><button id="stR" disabled>Right ▶</button></div>
+    <label class="mute" style="padding-left:4px"><input type="checkbox" id="hold" checked> Keep straight with the IMU (needs the Modulino on GPIO4/5)</label>
+    <button class="step" id="goHalt" disabled><span>4</span><b>Stop walking</b><i>Stops and eases back to standing</i></button>
+    <div class="seg two"><span class="mute">Rest</span><button id="goLie" disabled>Lie down</button><button id="goUp" disabled>Stand up from lying</button></div>
+   </div>
+   <div class="gostate" id="goState">Plug in the calibration board with USB, then press 1.</div>
+   <p class="mute" id="imuNote">No IMU seen yet. With the IMU on the board's I2C bus, the pig freezes its legs if it tips past 25° or is picked up.</p>
+   <div class="row"><button id="tiltDl" disabled>Download tilt log (CSV)</button></div>
+   <p class="mute">The red <b>STOP</b> at the top (or the Space bar) makes every leg go limp at once, so the pig drops. Keep a hand near the pig.</p>
+  </div>
+
+  <div class="tab" id="t-cal">
+   <h3>Leg joints</h3>
+   <table id="jt"><thead><tr><th>Joint</th><th>PCA ch</th><th class="n">Back</th><th class="n">Neutral</th><th class="n">Fwd</th><th class="n">°range</th></tr></thead><tbody></tbody></table>
+   <p class="warn" id="dup"></p>
+   <div class="row"><button id="calSave" class="pri">Save to project</button><button id="calDl">Download .json</button><button id="calCopy">Copy JSON</button></div>
+   <div class="row"><input id="calImp" type="text" placeholder="Paste calibration JSON to load" style="flex:1"><button id="calLoad">Load</button></div>
+   <p class="mute" id="calMsg">Values are kept in this browser as you go. <b>Save to project</b> writes software/calibration/servo_calibration.json, and the simulation uses it at once.</p>
+
+   <div class="card">
+    <div class="row" style="justify-content:space-between;margin-top:0"><b id="jtitle">Click a joint above</b><span class="mute" id="jstate"></span></div>
+    <div class="big" id="us">—</div><div class="mute" id="usdeg">pulse, µs</div>
+    <input id="slider" type="range" min="500" max="2500" step="5" value="1500" disabled aria-label="Target pulse" style="width:100%">
+    <div class="row" id="jog"></div>
+    <div class="row"><label>Speed <select id="speed"><option value="80">slow ≈7°/s</option><option value="150" selected>normal ≈13°/s</option><option value="300">fast ≈27°/s</option></select></label>
+     <button id="rel" disabled>Release (limp)</button><button id="goNeutral" disabled title="Move to this joint's sim zero (CAD standing angle)">Go to sim 0°</button></div>
+    <div class="lim">
+     <div>Back<b id="lb">—</b><button class="setl" data-k="back" disabled>Record back</button></div>
+     <div>Neutral<b id="ln">—</b><button class="setl" data-k="neutral" disabled>Record neutral</button></div>
+     <div>Forward<b id="lf">—</b><button class="setl" data-k="fwd" disabled>Record fwd</button></div>
+    </div>
+    <div class="row"><button id="sweep" disabled>Test sweep back ↔ fwd</button><label class="mute">cycles <input id="cyc" type="number" min="1" max="10" value="2" style="width:56px"></label></div>
+    <div class="notes" id="jnotes"></div>
+   </div>
+
+   <details><summary><b>Matching neutral and checking the scale</b> (makes sim angles match the real legs)</summary><ol>
+    <li>Turn on <b>CAD neutral ghost</b>. The ghost legs show sim 0°: the knee about 20 mm behind the hip, and the hoof straight below the hip axis.</li>
+    <li>Select a joint, jog it until the real leg matches the ghost, then press <b>Record neutral</b>. The neutral pulse is the zero point for every pose and animation.</li>
+    <li>Optional scale check: <button id="scaleMove" disabled>Move +30° (nominal)</button>. Measure how far the leg really turned with a protractor or level app, enter it <input id="scaleDeg" type="number" min="10" max="60" step="0.5" style="width:70px"> ° and press <button id="scaleSet" disabled>Use measured scale</button>.</li>
+    <li>Press <b>Save to project</b>, then re-run <i>Find standing pose</i> on the Stand &amp; walk tab.</li></ol></details>
+   <details><summary><b>Calibrating one joint</b></summary><ol>
+    <li>Leg free to move and nothing near it. UBEC on 6.0 V (metered). Keep a hand near STOP and the UBEC rocker.</li>
+    <li>Set each joint's <b>PCA ch</b>. Click the joint, then press <b>Go to 1500</b> (it jumps to centre once; every later move is slow).</li>
+    <li>Jog to the real back end, back off 2–3 steps, and press <b>Record back</b>. Do the same forward.</li>
+    <li><b>Test sweep</b>: watch for stalls, buzzing or rubbing. STOP if anything sounds wrong. Then <b>Release</b>.</li></ol></details>
+  </div>
+
+  <div class="tab" id="t-pose">
+   <div class="row" style="margin-top:0"><button id="pNeutral">Neutral stance</button><button id="pZero">CAD zero</button><label class="mute"><input type="checkbox" id="pMirror" checked> Left = right</label></div>
+   <div class="mute">Leg degrees: + moves the hoof back, − moves it forward. Grey numbers are servo pulses.</div>
+   <div id="sliders"></div>
+   <div class="row"><button id="pSim" class="pri">Simulate 3 s with physics</button><button id="pKey">Add as keyframe</button><button id="pCopy">Copy pose</button></div>
+   <div class="kv" id="pMet"></div>
+   <div class="card legs">
+    <b>Pose mode on the real legs</b> <span class="mute">· moves all 8 servos together, ramped, clamped to the recorded limits</span>
+    <div class="row"><label><input type="checkbox" id="arm"> Servo power is the 8 A UBEC metered at 5.9–6.1 V, and the pig is supported with its legs clear</label></div>
+    <div class="notes">STOP (Space) makes every leg go limp, so an unsupported pig drops. Keep a hand under it or let it stand where a drop is harmless.</div>
+    <div class="row"><button class="legs" id="lHold" disabled>Hold this pose on the legs</button><label class="mute"><input type="checkbox" id="lLive" disabled> follow the sliders live</label><button id="lRel" disabled>Release pose</button></div>
+    <div class="row"><label class="mute">Ramp <select id="lSpeed"><option value="150">gentle ≈13°/s</option><option value="400" selected>normal ≈36°/s</option><option value="1000">quick ≈90°/s</option></select></label></div>
+   </div>
+  </div>
+
+  <div class="tab" id="t-anim">
+   <div class="row" style="margin-top:0"><select id="aList" style="flex:1"></select><button id="aOpen">Open</button><button id="aNew">New</button></div>
+   <div class="row"><input id="aName" type="text" placeholder="name" style="flex:1"><label class="mute"><input type="checkbox" id="aLoop"> loop</label><button id="aSave" class="pri">Save</button></div>
+   <table id="kt"><thead><tr><th>#</th><th class="n">t (s)</th><th>Pose</th><th></th></tr></thead><tbody></tbody></table>
+   <div class="row"><button id="aAdd">+ Keyframe from current pose</button><label class="mute">at <input id="aT" type="number" step="0.1" min="0" style="width:70px"> s</label></div>
+   <div class="row"><button id="aPrev">Preview (no physics)</button><button id="aSim" class="pri">Simulate with physics</button><label class="mute">loops <input id="aLoops" type="number" min="1" max="20" value="2" style="width:56px"></label></div>
+   <div class="kv" id="aMet"></div>
+   <div class="card legs">
+    <b>Play on the real legs</b> <span class="mute">· streams the keyframes at 50 Hz in pose mode</span>
+    <div class="row"><button class="legs" id="aLegs" disabled>Play on legs</button><button id="aLegsStop" disabled>Stop playback</button></div>
+    <div class="mute" id="aRate"></div>
+   </div>
+   <p class="mute">Click a keyframe's pose to load it into the Pose tab, edit it there, then press <b>Update</b>. Keyframes are in leg degrees and ease smoothly from one to the next.</p>
+  </div>
+
+  <div class="tab" id="t-walk">
+   <h3>Neutral standing pose</h3>
+   <div class="kv" id="nInfo"></div>
+   <div class="row"><button id="nRun">Find standing pose (≈30 s)</button><button id="nShow">Show it</button></div>
+   <h3>Crawl walk</h3>
+   <div class="mute">One hoof in the air at a time, in the order RL, FL, RR, FR. The legs only swing fore and aft, so the walk relies on the wide stance to stay balanced.</div>
+   <div id="gForm"></div>
+   <div class="row"><button id="gRun" class="pri">Generate + simulate</button><button id="gEdit">Open in Animate</button></div>
+   <div class="kv" id="gMet"></div>
+   <h3>Calibration check</h3>
+   <pre class="mute" id="calRep" style="white-space:pre-wrap;font-size:11px"></pre>
+  </div>
+  <div id="log" aria-live="polite"></div>
+ </aside>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {STLLoader} from 'three/addons/loaders/STLLoader.js';
+
+const $=id=>document.getElementById(id);
+const log=t=>{const l=$('log');l.textContent+=t+'\n';l.scrollTop=l.scrollHeight};
+const api=async(p,body)=>{const r=await fetch(p,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j};
+const r1=x=>Math.round(x*10)/10;
+let M=null;               // model info from the server
+let J=[];                  // joint names (sim order)
+const CALKEY='robopig-calibration-v2';
+let cal={};                // raw dashboard calibration (index -> {joint,ch,back,neutral,fwd,us_per_deg})
+let pose={};               // live pose, leg degrees
+let traj=null, playT=0, playing=false, playKind=null; // physics or kinematic playback
+let anim={name:'',loop:false,frames:[]};
+
+// ------------------------------------------------------------------ viewport
+const cv=$('cv');
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(2,devicePixelRatio));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(35,1,0.01,20);cam.up.set(0,0,1);cam.position.set(0.42,-0.48,0.28);
+const ctl=new OrbitControls(cam,cv);ctl.target.set(0,0,0.07);ctl.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a8a99,1.1));
+const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(0.5,-0.6,1.2);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-.4,right:.4,top:.4,bottom:-.4,near:.1,far:3});scene.add(sun);scene.add(sun.target);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(6,6),new THREE.ShadowMaterial({opacity:.18}));floor.receiveShadow=true;scene.add(floor);
+const grid=new THREE.GridHelper(2,40,0x999999,0xcccccc);grid.rotation.x=Math.PI/2;grid.material.transparent=true;grid.material.opacity=.35;scene.add(grid);
+const matBody=new THREE.MeshStandardMaterial({color:0xf0b4c3,roughness:.65,metalness:.05});
+const matLeg=new THREE.MeshStandardMaterial({color:0xe48ea6,roughness:.6,metalness:.05});
+const matSel=new THREE.MeshStandardMaterial({color:0xffb020,roughness:.5,emissive:0x442200});
+const matGhost=new THREE.MeshBasicMaterial({color:0x3a7bd5,transparent:true,opacity:.18,depthWrite:false});
+const rigs={}; // 'main' and 'ghost': {groups:{body:Group}, base:{body:Quaternion}, axis:{body:Vector3}, joint:{body:name}}
+function resize(){const r=cv.parentElement.getBoundingClientRect();renderer.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()}
+addEventListener('resize',resize);
+
+async function buildRigs(){
+  const loader=new STLLoader();const geoms={};
+  const names=[...new Set(M.bodies.flatMap(b=>b.meshes))];
+  let done=0;
+  await Promise.all(names.map(async n=>{const buf=await (await fetch(`/meshes/${n}.stl`)).arrayBuffer();const g=loader.parse(buf);g.computeVertexNormals();geoms[n]=g;$('loading').textContent=`Loading meshes ${++done}/${names.length}`}));
+  for(const kind of ['main','ghost']){
+    const rig={groups:{},base:{},axis:{},joint:{},meshes:{}};
+    const root=new THREE.Group();scene.add(root);rig.root=root;
+    rig.groups.torso=new THREE.Group();root.add(rig.groups.torso);
+    const add=(bname,meshNames)=>{for(const n of meshNames){const mat=kind==='ghost'?matGhost:(bname==='torso'||bname==='head'?matBody:matLeg);const me=new THREE.Mesh(geoms[n],mat);me.castShadow=kind==='main';me.userData.base=mat;rig.groups[bname].add(me);(rig.meshes[bname]=rig.meshes[bname]||[]).push(me)}};
+    const tb=M.bodies.find(b=>b.name==='torso');add('torso',kind==='ghost'?[]:tb.meshes);
+    for(const b of M.bodies){if(b.name==='torso')continue;
+      const g=new THREE.Group();g.position.set(...b.pos);rig.base[b.name]=new THREE.Quaternion(b.quat[1],b.quat[2],b.quat[3],b.quat[0]);g.quaternion.copy(rig.base[b.name]);
+      if(b.joint){rig.axis[b.name]=new THREE.Vector3(...b.joint.axis);rig.joint[b.name]=b.joint.name}
+      rig.groups[b.parent].add(g);rig.groups[b.name]=g;add(b.name,kind==='ghost'&&b.name==='head'?[]:b.meshes)}
+    rig.soles={};for(const[s,v]of Object.entries(M.soles)){const o=new THREE.Object3D();o.position.set(...v.pos);rig.groups[v.body].add(o);rig.soles[s]=o}
+    rigs[kind]=rig}
+  rigs.ghost.root.visible=false;$('loading').remove();
+}
+function applyRig(rig,q,root){ // q: {joint:deg}; root: [x,y,z,qw,qx,qy,qz] or null (level, on the floor)
+  for(const[b,ax]of Object.entries(rig.axis)){const d=q[rig.joint[b]]??0;rig.groups[b].quaternion.copy(rig.base[b]).multiply(new THREE.Quaternion().setFromAxisAngle(ax,d*Math.PI/180))}
+  const t=rig.groups.torso;
+  if(root){t.position.set(root[0],root[1],root[2]);t.quaternion.set(root[4],root[5],root[6],root[3])}
+  else{t.position.set(0,0,0);t.quaternion.identity();rig.root.updateMatrixWorld(true);
+    let mz=1;const v=new THREE.Vector3();for(const o of Object.values(rig.soles)){o.getWorldPosition(v);mz=Math.min(mz,v.z)}t.position.z=-mz+0.0005}
+  rig.root.updateMatrixWorld(true)}
+function highlight(jointName){const rig=rigs.main;if(!rig)return;
+  for(const[b,list]of Object.entries(rig.meshes))for(const me of list)me.material=me.userData.base;
+  if(!jointName)return;const leg=jointName.slice(0,2),part=jointName.endsWith('hip')?'upper':'lower';
+  for(const me of rig.meshes[`${leg}_${part}`]||[])me.material=matSel}
+
+// ------------------------------------------------------------------ calibration math (same as pigsim.py)
+const NOM=2000/180;
+function derived(i){ // from raw cal (dashboard) using the CAD range midpoint when neutral is missing
+  const c=cal[i]||{};const j=J[i];const[lo,hi]=M.cad_limits[j];const k=c.us_per_deg||NOM;
+  if(c.back==null||c.fwd==null)return{calibrated:false,min:lo,max:hi,k};
+  const d=c.back>c.fwd?1:-1;const n=c.neutral??Math.round((c.back+c.fwd)/2-d*k*(lo+hi)/2);
+  return{calibrated:true,dir:d,k,neutral:n,est:c.neutral==null,max:(c.back-n)/(d*k),min:(c.fwd-n)/(d*k),ch:c.ch}}
+function degToUs(i,deg){const D=derived(i);if(!D.calibrated)return null;deg=Math.max(D.min,Math.min(D.max,deg));return Math.round(Math.max(500,Math.min(2500,D.neutral+D.dir*D.k*deg)))}
+function usToDeg(i,us){const D=derived(i);return D.calibrated?(us-D.neutral)/(D.dir*D.k):null}
+const limits=j=>{const i=J.indexOf(j);const D=derived(i);return D.calibrated?[D.min,D.max]:M.limits[j]};
+const calOK=()=>J.every((_,i)=>derived(i).calibrated);
+
+// ------------------------------------------------------------------ board (Web Serial)
+let port=null,writer=null,beat=null,sel=null,pos=null,boardPose=null,legsBusy=null;
+async function send(cmd){if(!writer)return;try{await writer.write(new TextEncoder().encode(cmd+'\n'))}catch(e){log('Send failed: '+e.message)}}
+function bstate(t,cls){$('bstate').textContent=t;$('bpill').className='pill '+(cls||'')}
+async function connect(){
+  if(!('serial' in navigator)){log('This browser has no Web Serial. Use Chrome or Edge.');return}
+  try{port=await navigator.serial.requestPort();await port.open({baudRate:115200})}catch(e){log('Not connected: '+e.message);return}
+  writer=port.writable.getWriter();$('conn').textContent='Connected';$('conn').disabled=true;$('stop').disabled=false;bstate('Connected · nothing held','on');
+  beat=setInterval(()=>send('PING'),250);await send('STOP');await sendLimits();ui();goUI();lastRx=performance.now();lastInfo='';setTimeout(()=>send('INFO'),400);
+  watch=setInterval(()=>{if(!writer){clearInterval(watch);return}send('INFO');if(performance.now()-lastRx>3500){bstate('Board not answering','');$('goState').textContent='The board is not answering. Unplug the USB cable of the calibration board, plug it back in, refresh this page and press 1 Connect.';log('Board not answering for 3 s.')}},2000);read()}
+async function sendLimits(){for(let i=0;i<8;i++){const c=cal[i];if(c&&c.back!=null&&c.fwd!=null)await send(`LIM ${c.ch} ${c.back} ${c.fwd}`)}}
+async function read(){
+  const dec=new TextDecoder();let buf='';const r=port.readable.getReader();
+  try{while(true){const{value,done}=await r.read();if(done)break;buf+=dec.decode(value);let i;while((i=buf.indexOf('\n'))>=0){const line=buf.slice(0,i).trim();buf=buf.slice(i+1);onLine(line)}}}
+  catch(e){log('Serial closed: '+e.message)}
+  finally{r.releaseLock();clearInterval(beat);writer=null;stopLegs();$('conn').textContent='Connect board';$('conn').disabled=false;$('stop').disabled=true;bstate('Board not connected');pos=null;boardPose=null;standing=false;ui();goUI()}}
+let imuSeen=false;const tiltLog=[];let guardArmed=false;
+function onImu(l){const[,tilt,mag,arm,yw]=l.split(' ');if(yw!==undefined)yaw=+yw;imuSeen=true;guardArmed=arm==='A';const c=$('imuChip');c.style.display='';c.textContent=`Tilt ${(+tilt).toFixed(1)}° · ${(+mag).toFixed(2)} g · guard ${guardArmed?'on':'off'}`;
+  tiltLog.push([new Date().toISOString(),+tilt,+mag,guardArmed?1:0,legsBusy?1:0]);if(tiltLog.length>36000)tiltLog.shift();$('tiltDl').disabled=false;
+  $('imuNote').textContent=guardArmed?'Guard on: tipping past 25° or being picked up freezes the legs where they are.':'IMU found. The guard turns on automatically about 3 s after Stand.'}
+function onGuard(l){if(l.includes('tripped'))return;stopLegs();walking=false;standing=false;bstate('Guard tripped · legs frozen','hold');log(l);$('goState').textContent='Guard tripped ('+l.replace('ERR GUARD ','')+'). The legs are frozen in place. Set the pig down, then press 2 Stand to continue.';goUI()}
+let lastInfo='',lastRx=0,watch=null;
+function onInfo(l){if(l===lastInfo)return;lastInfo=l;const c=$('imuChip');c.style.display='';if(l.includes('none')){imuSeen=false;guardArmed=false;c.textContent='Guard unavailable · no IMU';c.style.borderColor='var(--amber)';$('imuNote').textContent='No IMU on the board, so there is NO tip-over or pick-up guard. Plug the Modulino into SDA GPIO4 / SCL GPIO5 (3V3, GND) and reconnect.'}else{c.style.borderColor='';$('imuNote').textContent=l+'. The guard turns on about 3 s after Stand.'}log(l)}
+function onLine(l){lastRx=performance.now();if(l.startsWith('IMU: ')){onInfo(l);return}if(l.startsWith('IMU ')){onImu(l);return}if(l.startsWith('ERR GUARD')){onGuard(l);return}
+  if(l.startsWith('POS ')){const[,ch,us]=l.split(' ');if(sel!==null&&+ch===cal[sel].ch){pos=+us;$('us').textContent=us;const d=usToDeg(sel,pos);$('usdeg').textContent=d==null?'pulse, µs':`µs · leg ${d>=0?'+':''}${r1(d)}°`;if(!playKind)drawLive()}return}
+  if(l.startsWith('POSES ')){boardPose={};for(const p of l.slice(6).split(' ')){const[ch,us]=p.split(':').map(Number);const i=J.findIndex((_,k)=>cal[k]?.ch===ch);if(i>=0)boardPose[J[i]]=usToDeg(i,us)}if(!playKind)drawLive();return}
+  if(l.startsWith('OK LIM')||l.startsWith('OK POSE'))return;
+  if(l.startsWith('OK')||l.startsWith('ERR'))log(l);
+  if(l.includes('released')||l.startsWith('OK REL')){pos=null;boardPose=null;$('us').textContent='limp';bstate('Connected · nothing held','on');standing=false;stopLegs();ui();drawLive()}
+  if(l.startsWith('OK SWEEP done'))$('jstate').textContent='Sweep finished'}
+async function stopAll(){stopLegs();standing=false;walking=false;lying=false;await send('STOP');pos=null;boardPose=null;$('us').textContent='STOP';bstate('STOPPED · all released','on');ui();drawLive()}
+$('conn').onclick=()=>{if(!writer)connect()};
+$('stop').onclick=stopAll;
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&writer){e.preventDefault();stopAll()}});
+addEventListener('beforeunload',()=>{if(writer)send('STOP')});
+
+// ------------------------------------------------------------------ calibrate tab
+function loadLocal(){try{return JSON.parse(localStorage.getItem(CALKEY)||'{}')}catch(e){return{}}}
+const saveLocal=()=>{try{localStorage.setItem(CALKEY,JSON.stringify(cal))}catch(e){}};
+const calJSON=()=>JSON.stringify({units:'microseconds',pulse_range:'500-2500 us = 0-180 deg nominal',joints:M.cal_names.map((n,i)=>({joint:n,ch:i,...cal[i]}))},null,2);
+function calTable(){
+  $('jt').tBodies[0].innerHTML=M.cal_names.map((n,i)=>{const c=cal[i]||(cal[i]={joint:n,ch:i});const D=derived(i);
+    const opts=Array.from({length:16},(_,k)=>`<option value="${k}"${k===c.ch?' selected':''}>${k}</option>`).join('');
+    return `<tr data-j="${i}" class="${i===sel?'sel':''}"><td>${n}</td><td><select class="chs" data-j="${i}" aria-label="PCA channel for ${n}">${opts}</select></td><td class="n">${c.back??'—'}</td><td class="n">${c.neutral??(D.calibrated?`<span class="mute">~${Math.round(D.neutral)}</span>`:'—')}</td><td class="n">${c.fwd??'—'}</td><td class="n">${D.calibrated?Math.round(D.max-D.min):'—'}</td></tr>`}).join('');
+  const used={};let d='';for(let i=0;i<8;i++){const ch=cal[i].ch;if(used[ch]!==undefined)d=`Channel ${ch} is set for both ${M.cal_names[used[ch]]} and ${M.cal_names[i]}.`;used[ch]=i}$('dup').textContent=d}
+function ui(){
+  const on=!!writer&&sel!==null;const c=sel===null?{}:cal[sel];const D=sel===null?{}:derived(sel);
+  $('jtitle').textContent=sel===null?'Click a joint above':`${M.cal_names[sel]} · PCA channel ${c.ch}`;
+  $('lb').textContent=c.back??'—';$('ln').textContent=c.neutral??(D.calibrated?`~${Math.round(D.neutral)}`:'—');$('lf').textContent=c.fwd??'—';
+  for(const b of document.querySelectorAll('#jog button,#rel'))b.disabled=!on;
+  $('slider').disabled=!on||pos===null;$('goNeutral').disabled=!on||!D.calibrated;$('scaleMove').disabled=!on||!D.calibrated;$('scaleSet').disabled=sel===null||!D.calibrated;
+  $('sweep').disabled=!on||pos===null||c.back==null||c.fwd==null;
+  for(const b of document.querySelectorAll('.setl'))b.disabled=!on||pos===null;
+  const notes=sel===null?[]:(M.calibration.joints[J[sel]]?.notes||[]);$('jnotes').textContent=D.est?'Neutral not recorded yet: the zero is estimated from the CAD range midpoint. '+(notes.filter(n=>!n.startsWith('neutral')).join('; ')):notes.join('; ');
+  const armed=!!writer&&$('arm').checked&&calOK();
+  $('lHold').disabled=!armed;$('lLive').disabled=!armed;$('lRel').disabled=!writer;$('aLegs').disabled=!armed||anim.frames.length<2||!!legsBusy;$('aLegsStop').disabled=!legsBusy;
+  if(writer&&!calOK())$('lHold').title='Record back and forward limits for all 8 joints first';
+  highlight(sel===null||!document.querySelector('#t-cal.on')?null:J[sel])}
+async function selectJoint(i){sel=i;pos=null;$('us').textContent='—';$('usdeg').textContent='pulse, µs';boardPose=null;await send('SEL '+cal[i].ch);await send('SPEED '+$('speed').value);calTable();ui();drawLive()}
+async function setUs(us){us=Math.max(500,Math.min(2500,Math.round(us)));await send('SET '+us);if(pos===null)pos=us;$('slider').value=us;$('jstate').textContent='Moving / holding';bstate(`Holding ${M.cal_names[sel]}`,'hold');ui()}
+$('jog').innerHTML=[['Go to 1500',0],['−50',-50],['−10',-10],['+10',10],['+50',50]].map(([t,d])=>`<button data-d="${d}" disabled>${t}</button>`).join('');
+$('jog').onclick=e=>{const d=+e.target.dataset.d;if(isNaN(d))return;setUs(d===0?1500:(pos??1500)+d)};
+$('jt').onclick=e=>{if(e.target.closest('select'))return;const tr=e.target.closest('tr[data-j]');if(tr)selectJoint(+tr.dataset.j)};
+$('jt').onchange=e=>{const s=e.target.closest('select.chs');if(!s)return;const j=+s.dataset.j;cal[j].ch=+s.value;saveLocal();if(j===sel)selectJoint(j);else calTable();log(`${M.cal_names[j]} -> PCA channel ${s.value}`)};
+$('slider').onchange=e=>setUs(+e.target.value);
+$('speed').onchange=e=>send('SPEED '+e.target.value);
+$('rel').onclick=()=>send('REL');
+$('goNeutral').onclick=()=>setUs(degToUs(sel,0));
+for(const b of document.querySelectorAll('.setl'))b.onclick=async()=>{if(pos===null)return;cal[sel][b.dataset.k]=Math.round(pos);saveLocal();calTable();ui();log(`Recorded ${b.dataset.k} = ${Math.round(pos)} µs for ${M.cal_names[sel]} (ch ${cal[sel].ch}). Press Save to project to use it.`);if(b.dataset.k!=='neutral')await sendLimits()};
+$('sweep').onclick=()=>{const c=cal[sel];send(`SWEEP ${c.back} ${c.fwd} ${Math.max(1,Math.min(10,+$('cyc').value||2))}`);$('jstate').textContent=`Sweeping ${Math.min(c.back,c.fwd)}–${Math.max(c.back,c.fwd)} µs`};
+let scaleFrom=null;
+$('scaleMove').onclick=async()=>{const D=derived(sel);scaleFrom=Math.round(pos??degToUs(sel,0));const target=Math.round(scaleFrom+D.dir*NOM*30);if(target<500||target>2500){log('Not enough travel for a 30° check from here');return}await setUs(target);log(`Scale check: moved from ${scaleFrom} to ${target} µs (30° nominal, toward the back). Measure the real turn.`)};
+$('scaleSet').onclick=()=>{const m=+$('scaleDeg').value;if(!(m>=10&&m<=60)){log('Enter the measured turn in degrees (10–60)');return}const k=(NOM*30)/m;if(k<7||k>16){log(`${r1(k)} µs/° looks wrong; measure again`);return}cal[sel].us_per_deg=Math.round(k*1000)/1000;saveLocal();calTable();ui();log(`${M.cal_names[sel]}: ${cal[sel].us_per_deg} µs per leg degree (nominal 11.11). Press Save to project.`)};
+$('calSave').onclick=async()=>{try{const r=await api('/api/calibration',JSON.parse(calJSON()));M.calibration=r;log('Saved servo_calibration.json to the project; the simulation now uses it.');$('calRep').textContent=r.report;await sendLimits();refreshLimits()}catch(e){log('Not saved: '+e.message)}};
+$('calDl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([calJSON()],{type:'application/json'}));a.download='servo_calibration.json';a.click()};
+$('calCopy').onclick=async()=>{try{await navigator.clipboard.writeText(calJSON());log('Copied calibration JSON')}catch(e){log(calJSON())}};
+$('calLoad').onclick=()=>{try{const j=JSON.parse($('calImp').value);cal={};(j.joints||[]).forEach((c,i)=>cal[i]=c);saveLocal();calTable();ui();refreshLimits();log('Loaded (not yet saved to the project)')}catch(e){log('That is not calibration JSON')}};
+
+// ------------------------------------------------------------------ pose tab
+function sliders(){
+  $('sliders').innerHTML=J.map(j=>{const[lo,hi]=limits(j);return `<div class="sl"><label for="s-${j}">${j.replace('_',' ')}</label><input type="range" id="s-${j}" data-j="${j}" min="${lo.toFixed(1)}" max="${hi.toFixed(1)}" step="0.25" value="${pose[j]??0}"><span class="v" id="v-${j}"></span><span class="p" id="p-${j}"></span></div>`}).join('');
+  updatePoseText()}
+function refreshLimits(){for(const j of J){const s=$('s-'+j);if(!s)continue;const[lo,hi]=limits(j);s.min=lo.toFixed(1);s.max=hi.toFixed(1)}calTable();ui();updatePoseText()}
+function updatePoseText(){for(const[i,j]of J.entries()){const v=pose[j]??0;if($('s-'+j))$('s-'+j).value=v;if($('v-'+j))$('v-'+j).textContent=(v>=0?'+':'')+v.toFixed(1)+'°';const us=degToUs(i,v);if($('p-'+j))$('p-'+j).textContent=us==null?'':us+' µs'}}
+$('sliders').oninput=e=>{const j=e.target.dataset.j;if(!j)return;const v=+e.target.value;pose[j]=v;
+  if($('pMirror').checked){const o=j.replace(/^(.)L/,'$1X').replace(/^(.)R/,'$1L').replace(/^(.)X/,'$1R');pose[o]=v}
+  updatePoseText();goLive();liveLegs()};
+const neutralPose=()=>({...Object.fromEntries(J.map(j=>[j,0])),...(M.neutral.pose_deg||{})});
+$('pNeutral').onclick=()=>{pose=neutralPose();updatePoseText();goLive();liveLegs()};
+$('pZero').onclick=()=>{pose=Object.fromEntries(J.map(j=>[j,0]));updatePoseText();goLive();liveLegs()};
+$('pCopy').onclick=async()=>{const t=JSON.stringify({pose_deg:Object.fromEntries(J.map(j=>[j,r1(pose[j])])),pulses_us:calOK()?Object.fromEntries(J.map((j,i)=>[j,degToUs(i,pose[j])])):null});try{await navigator.clipboard.writeText(t);log('Copied pose')}catch(e){log(t)}};
+$('pSim').onclick=async()=>{try{const tr=await api('/api/simulate',{pose,seconds:3});startTraj(tr,'phys');showMet('pMet',tr.metrics)}catch(e){log('Simulation failed: '+e.message)}};
+async function poseSpeed(v){await send('SPEED '+Math.min(1000,v));await send('PSPEED '+v)}
+function poseLine(p){return 'POSE '+J.map((j,i)=>`${cal[i].ch}:${degToUs(i,p[j]??0)}`).join(' ')}
+$('arm').onchange=ui;
+const supportOK=()=>confirm(['Before the legs move:','','- Servo power is the 8 A UBEC at 5.9-6.1 V (metered)','- The pig is supported, hooves clear (the first move jumps straight to the pose)','- STOP / Space makes all legs go limp and the pig DROPS','','Go ahead?'].join(String.fromCharCode(10)));
+$('lHold').onclick=async()=>{if(!supportOK())return;await poseSpeed(+$('lSpeed').value);await sendLimits();await send(poseLine(pose));bstate('Holding a pose on all 8 legs','hold');sel=null;calTable();log('Pose sent to the legs (ramped).')};
+let liveT=0;function liveLegs(){if(!$('lLive').checked||$('lLive').disabled)return;const now=performance.now();if(now-liveT<100)return;liveT=now;send(poseLine(pose))}
+$('lRel').onclick=()=>{stopLegs();send('RELPOSE')};
+$('lSpeed').onchange=()=>poseSpeed(+$('lSpeed').value);
+function showMet(id,m){$(id).innerHTML=[['Upright',m.upright?'<span class="ok">yes</span>':'<span class="warn">tipped over</span>'],['Peak servo load',`${m.peak_torque_pct}% of stall`],['Max body tilt',`${m.max_tilt_deg}°`],['Travel',`${m.travel_mm} mm forward`],['Stability margin (end)',`${m.stability_margin_mm} mm`],...(m.clipped.length?[['Clipped at limits',`<span class="warn">${m.clipped.join(', ')}</span>`]]:[])].map(([a,b])=>`<span>${a}</span><span>${b}</span>`).join('')}
+
+// ------------------------------------------------------------------ animate tab
+function keyTable(){
+  anim.frames.sort((a,b)=>a.t-b.t);
+  $('kt').tBodies[0].innerHTML=anim.frames.map((f,i)=>`<tr><td>${i+1}</td><td class="n"><input type="number" step="0.05" min="0" value="${f.t}" data-i="${i}" class="kt-t" style="width:64px"></td><td><button data-i="${i}" class="kt-load" title="Load into the Pose tab">${J.map(j=>Math.round(f.pose[j]??0)).join(' ')}</button></td><td><button data-i="${i}" class="kt-upd" title="Replace with the current pose">Update</button><button data-i="${i}" class="kt-del" title="Delete">✕</button></td></tr>`).join('')||'<tr><td colspan="4" class="mute">No keyframes yet</td></tr>';
+  $('aName').value=anim.name;$('aLoop').checked=!!anim.loop;$('aT').value=anim.frames.length?r1(anim.frames.at(-1).t+0.6):0;
+  const sp=maxRate();$('aRate').textContent=anim.frames.length>1?`Fastest joint move in this animation: ${Math.round(sp)}°/s${sp>85?' · faster than pose mode ramps (90°/s), so the legs will lag':''}`:'';ui()}
+function maxRate(){let m=0;for(let k=1;k<anim.frames.length;k++){const a=anim.frames[k-1],b=anim.frames[k];const dt=Math.max(1e-3,b.t-a.t);for(const j of J)m=Math.max(m,Math.abs((b.pose[j]??0)-(a.pose[j]??0))/dt*(dt<0.2?1:1.57))}return m}
+$('kt').onclick=e=>{const i=+e.target.dataset.i;if(isNaN(i))return;
+  if(e.target.classList.contains('kt-load')){pose={...anim.frames[i].pose};updatePoseText();goLive();tab('pose')}
+  if(e.target.classList.contains('kt-upd')){anim.frames[i].pose={...pose};keyTable()}
+  if(e.target.classList.contains('kt-del')){anim.frames.splice(i,1);keyTable()}};
+$('kt').onchange=e=>{if(e.target.classList.contains('kt-t')){anim.frames[+e.target.dataset.i].t=Math.max(0,+e.target.value);keyTable()}};
+$('aAdd').onclick=()=>{anim.frames.push({t:+$('aT').value||0,pose:{...pose}});keyTable()};
+$('pKey').onclick=()=>{const t=anim.frames.length?r1(anim.frames.at(-1).t+0.6):0;anim.frames.push({t,pose:{...pose}});keyTable();log(`Keyframe added at ${t} s (Animate tab)`)};
+$('aNew').onclick=()=>{anim={name:'new_animation',loop:false,frames:[{t:0,pose:neutralPose()}]};keyTable();tab('anim')};
+$('aLoop').onchange=()=>{anim.loop=$('aLoop').checked};
+$('aName').onchange=()=>{anim.name=$('aName').value.trim().replace(/[^A-Za-z0-9_-]/g,'_')};
+async function listAnims(){const l=await api('/api/animations');$('aList').innerHTML=l.map(n=>`<option>${n}</option>`).join('')}
+function absolute(a){const base=a.relative_to_neutral?neutralPose():Object.fromEntries(J.map(j=>[j,0]));return{name:a.name,loop:!!a.loop,interp:a.interp,notes:a.notes,frames:a.frames.map(f=>({t:+f.t,pose:Object.fromEntries(J.map(j=>[j,r1(base[j]+(f.pose[j]??0))]))}))}}
+$('aOpen').onclick=async()=>{const n=$('aList').value;if(!n)return;anim=absolute(await api('/api/animations/'+n));anim.name=n;keyTable();log(`Opened ${n}${anim.notes?': '+anim.notes:''}`)};
+$('aSave').onclick=async()=>{anim.name=($('aName').value.trim()||'animation').replace(/[^A-Za-z0-9_-]/g,'_');try{await api('/api/animations/'+anim.name,{name:anim.name,loop:anim.loop,interp:anim.interp,notes:anim.notes||'',frames:anim.frames});log(`Saved software/sim/anims/${anim.name}.json`);await listAnims();$('aList').value=anim.name}catch(e){log('Not saved: '+e.message)}};
+function sample(frames,t,loop,linear){if(!frames.length)return{};const T=frames.at(-1).t;if(loop&&T>0)t=t%T;if(t<=frames[0].t)return{...frames[0].pose};
+  for(let k=1;k<frames.length;k++){const a=frames[k-1],b=frames[k];if(t<=b.t){let u=(t-a.t)/Math.max(1e-9,b.t-a.t);if(!linear)u=0.5-0.5*Math.cos(Math.PI*u);return Object.fromEntries(J.map(j=>[j,(a.pose[j]??0)+((b.pose[j]??0)-(a.pose[j]??0))*u]))}}return{...frames.at(-1).pose}}
+$('aPrev').onclick=()=>{if(anim.frames.length<2){log('Add at least two keyframes');return}const loops=anim.loop?+$('aLoops').value:1;const T=anim.frames.at(-1).t*loops;
+  const t=[],q=[];for(let k=0;k<=Math.round(T/0.02);k++){t.push(k*0.02);const p=sample(anim.frames,k*0.02,anim.loop,anim.interp==='linear');q.push(J.map(j=>p[j]))}startTraj({t,q,root:null},'kin')};
+$('aSim').onclick=async()=>{if(anim.frames.length<2){log('Add at least two keyframes');return}try{$('aSim').disabled=true;const tr=await api('/api/simulate',{frames:anim.frames,loop:anim.loop,interp:anim.interp,loops:+$('aLoops').value});startTraj(tr,'phys');showMet('aMet',tr.metrics)}catch(e){log('Simulation failed: '+e.message)}finally{$('aSim').disabled=false}};
+// play on legs: ease to the first frame, then stream at 50 Hz
+// a Web Worker ticks every 20 ms: unlike setInterval it keeps time when the tab is in the background
+const tickWorker=new Worker(URL.createObjectURL(new Blob(['let h=null;onmessage=e=>{clearInterval(h);if(e.data)h=setInterval(()=>postMessage(0),20)}'],{type:'text/javascript'})));
+let onTick=null;tickWorker.onmessage=()=>{if(onTick)onTick()};
+async function playOnLegs(a,loops,poseAt){const frames=a.frames,loop=a.loop;const T=frames.at(-1).t*(loop?loops:1);
+  poseAt=poseAt||(t=>sample(frames,t,loop,a.interp==='linear'));
+  await sendLimits();await poseSpeed(150);await send(poseLine(poseAt(0)));bstate('Moving to the first keyframe…','hold');log(`Playing ${a.name}: moving to the first keyframe slowly, then playing.`);
+  let t0=null;const startAt=performance.now()+2500;let busy=false;
+  legsBusy=true;onTick=async()=>{if(busy)return;busy=true;try{const now=performance.now();if(now<startAt)return;if(t0===null){t0=now;await poseSpeed(2400);if(a.onStart)a.onStart()}
+    const t=(now-t0)/1000;if(t>T){stopLegs();if(a.onEnd)await a.onEnd();else{log('Finished; the legs hold the last pose.');bstate('Holding a pose on all 8 legs','hold')}goUI();return}
+    send(poseLine(poseAt(t)));bstate(`Playing ${a.name} · ${t.toFixed(1)} s${loop&&T>1000?'':' of '+T.toFixed(0)}`,'hold')}finally{busy=false}};
+  tickWorker.postMessage(1);ui();goUI()}
+$('aLegs').onclick=async()=>{if(!supportOK())return;await playOnLegs(anim,+$('aLoops').value)};
+function stopLegs(){if(legsBusy){tickWorker.postMessage(0);onTick=null;legsBusy=null;ui()}if(typeof goUI==='function')goUI()}
+$('aLegsStop').onclick=()=>{stopLegs();log('Playback stopped; the legs hold where they are.')};
+
+// ------------------------------------------------------------------ stand & walk tab
+function neutralInfo(){const n=M.neutral||{};const m=n.metrics||{};
+  $('nInfo').innerHTML=n.pose_deg?[['Front hip / knee',`${n.pose_deg.FL_hip}° / ${n.pose_deg.FL_knee}°`],['Rear hip / knee',`${n.pose_deg.RL_hip}° / ${n.pose_deg.RL_knee}°`],['Servo load',`${m.max_torque_pct}% of stall`],['Lean before tipping',`${m.tip_angle_deg}°`],['Belly clearance',`${m.belly_mm} mm`],['Survives slope',`${m.tilt_test_deg?.pitch}° fore-aft, ${m.tilt_test_deg?.roll}° sideways`],['Pulses',n.pulses_us?J.map(j=>n.pulses_us[j]).join(' '):'— (needs calibration)'],['Calibration used',n.calibration_used?'yes':'no (CAD limits)']].map(([a,b])=>`<span>${a}</span><span>${b}</span>`).join(''):'<span>None yet</span><span></span>'}
+$('nShow').onclick=()=>{pose=neutralPose();updatePoseText();goLive()};
+$('nRun').onclick=async()=>{$('nRun').disabled=true;$('nRun').textContent='Searching…';try{const r=await api('/api/stand',{});M=await api('/api/model');neutralInfo();pose=neutralPose();updatePoseText();goLive();log('New neutral standing pose saved to software/sim/neutral_pose.json')}catch(e){log('Search failed: '+e.message)}finally{$('nRun').disabled=false;$('nRun').textContent='Find standing pose (≈30 s)'}};
+const GF=[['shift','Body sway','mm toward planted hooves'],['stride','Stride','mm'],['lift','Lift','mm'],['period','Cycle','s'],['drop','Body lower by','mm'],['front_dx','Front hoof centre','mm ahead of hip'],['rear_dx','Rear hoof centre','mm ahead of hip']];
+function gaitForm(){$('gForm').innerHTML=GF.map(([k,l,u])=>`<div class="sl" style="grid-template-columns:120px 80px minmax(0,1fr)"><label for="g-${k}">${l}</label><input type="number" id="g-${k}" step="${k==='period'?0.1:1}" value="${M.gait_defaults[k]}"><span class="mute">${u}</span></div>`).join('')}
+let lastGait=null;
+$('gRun').onclick=async()=>{const b=Object.fromEntries(GF.map(([k])=>[k,+$('g-'+k).value]));try{$('gRun').disabled=true;lastGait=await api('/api/gait',b);const tr=await api('/api/simulate',{frames:lastGait.frames,loop:true,interp:'linear',loops:4});startTraj(tr,'phys');showMet('gMet',tr.metrics);log(lastGait.notes)}catch(e){log('Walk: '+e.message)}finally{$('gRun').disabled=false}};
+$('gEdit').onclick=()=>{if(!lastGait){log('Generate a walk first');return}anim={name:'walk_crawl',loop:true,interp:'linear',notes:lastGait.notes,frames:lastGait.frames.map(f=>({t:f.t,pose:{...f.pose}}))};keyTable();tab('anim')};
+
+// ------------------------------------------------------------------ playback + render loop
+function goLive(){playKind=null;playing=false;traj=null;$('mode').textContent='Live pose';$('mode').className='chip';$('hud').style.display='none';$('play').textContent='▶';$('tlabel').textContent='—';drawLive()}
+function drawLive(){if(!rigs.main)return;let p=pose;
+  if($('mirrorBoard').checked&&writer){if(boardPose)p={...pose,...boardPose};else if(sel!==null&&pos!==null){const d=usToDeg(sel,pos);if(d!=null)p={...pose,[J[sel]]:d}}}
+  applyRig(rigs.main,p,null)}
+function startTraj(tr,kind){traj=tr;playKind=kind;playT=0;playing=true;$('play').textContent='❚❚';$('mode').textContent=kind==='phys'?'Physics playback':'Preview · no physics';$('mode').className='chip'+(kind==='phys'?' phys':'');$('hud').style.display=kind==='phys'?'block':'none'}
+$('play').onclick=()=>{if(!traj)return;playing=!playing;$('play').textContent=playing?'❚❚':'▶'};
+$('live').onclick=goLive;
+$('scrub').oninput=e=>{if(!traj)return;playing=false;$('play').textContent='▶';playT=(+e.target.value/1000)*traj.t.at(-1)};
+function frameAt(t){const k=Math.min(traj.t.length-1,Math.max(0,Math.round(t/0.02)));return k}
+function hud(k){const tp=traj.torque_pct[k];$('hud').innerHTML='<div class="mute" style="margin-bottom:4px">Servo load (% of stall)</div>'+J.map((j,i)=>`<div class="r"><span>${j.replace('_',' ')}</span><span class="t"><i class="${tp[i]>60?'hi':''}" style="width:${Math.min(100,tp[i])}%"></i></span><span class="n">${Math.round(tp[i])}</span></div>`).join('')}
+let last=performance.now();
+function loop(now){const dt=(now-last)/1000;last=now;
+  if(traj&&rigs.main){if(playing){playT+=dt;if(playT>traj.t.at(-1)){playT=traj.t.at(-1);playing=false;$('play').textContent='▶'}}
+    const k=frameAt(playT);const q=Object.fromEntries(J.map((j,i)=>[j,traj.q[k][i]]));applyRig(rigs.main,q,traj.root?traj.root[k]:null);
+    $('scrub').value=Math.round(1000*playT/Math.max(1e-6,traj.t.at(-1)));$('tlabel').textContent=`${playT.toFixed(2)} / ${traj.t.at(-1).toFixed(2)} s`;if(playKind==='phys')hud(k)}
+  if($('follow').checked&&rigs.main){const p=rigs.main.groups.torso.position;ctl.target.lerp(new THREE.Vector3(p.x,p.y,0.07),0.08);sun.position.set(p.x+.5,p.y-.6,1.2);sun.target.position.set(p.x,p.y,0)}
+  ctl.update();renderer.render(scene,cam);requestAnimationFrame(loop)}
+$('ghost').onchange=()=>{rigs.ghost.root.visible=$('ghost').checked;applyRig(rigs.ghost,{},null)};
+$('mirrorBoard').onchange=drawLive;
+
+// ------------------------------------------------------------------ tabs + start
+// ------------------------------------------------------------------ drive tab (simple: connect, stand, walk, stop)
+let safetyOK=false,standing=false,walking=false;
+function goUI(){const c=!!writer;$('goConn').disabled=c;$('goConn').classList.toggle('done',c);$('goStand').disabled=!c||!!legsBusy||!calOK()||lying;$('goStand').classList.toggle('done',standing);
+  $('goWalk').disabled=!c||!standing||!!legsBusy||lying;$('goHalt').disabled=!legsBusy;for(const id of['stL','stS','stR'])$(id).disabled=!walking;$('goLie').disabled=!c||!standing||!!legsBusy||lying;$('goUp').disabled=!c||!lying||!!legsBusy;$('hold').disabled=!imuSeen;
+  $('goState').textContent=!c?'Plug in the calibration board with USB, then press 1.':!calOK()?'Calibration is incomplete: open Advanced → Calibrate.':legsBusy?'Moving… press 4 to stop walking, or STOP to go limp.':standing?'Standing. Press 3 to walk.':'Connected. Press 2 to stand.'}
+function askSafety(){if(safetyOK)return true;safetyOK=supportOK();if(safetyOK){$('arm').checked=true;ui()}return safetyOK}
+$('goConn').onclick=async()=>{await connect();goUI()};
+$('goStand').onclick=async()=>{if(!askSafety())return;goLive();pose=neutralPose();updatePoseText();drawLive();await sendLimits();await send('GUARD RESET');await poseSpeed(150);await send(poseLine(pose));standing=true;if(imuSeen)setTimeout(()=>{if(standing&&writer)send('GUARD ON')},3500);bstate('Standing · holding all 8 legs','hold');log('Standing pose sent (slow ramp).');goUI()};
+// speeds checked in the sim (4 strides each, CAD-based model): body tilt < 3 deg; peak servo load 22 / 26 / 42 % of stall
+const SPEEDS={slow:{stride:16,period:4.0},medium:{stride:24,period:2.4},fast:{stride:28,period:1.6}};
+const pick=n=>document.querySelector(`input[name=${n}]:checked`).value;
+// steering: blend each side's legs toward a gait whose strides on that side are short (that side turns inward)
+let steerMode=0,yaw=null,yawLog=[];   // steerMode: -1 right, 0 straight (heading hold), +1 left
+const lerpPose=(a,b,u,side)=>Object.fromEntries(J.map(j=>[j,(j[1]===side)?a[j]+(b[j]-a[j])*u:a[j]]));
+function setSteer(m){steerMode=m;for(const[id,v]of[['stL',1],['stS',0],['stR',-1]])$(id).classList.toggle('on',v===m);if(m===0&&yaw!=null)heading.target=yawNow()}
+$('stL').onclick=()=>setSteer(1);$('stS').onclick=()=>setSteer(0);$('stR').onclick=()=>setSteer(-1);
+const heading={target:0,bias:0,ref:null,int:0};
+function yawNow(){return yaw==null?0:yaw-heading.bias*(performance.now()-(heading.ref?.t??performance.now()))/1000}
+$('goWalk').onclick=async()=>{if(!askSafety())return;const sp=SPEEDS[pick('spd')],n=+pick('len');
+  try{$('goWalk').disabled=true;$('goState').textContent='Preparing the walk…';
+    const base={...M.gait_defaults,stride:sp.stride,period:sp.period};
+    const[g,gl,gr]=await Promise.all([api('/api/gait',base),api('/api/gait',{...base,left_scale:0.0,right_scale:1}),api('/api/gait',{...base,left_scale:1,right_scale:0.0})]);
+    const w={name:`walk (${pick('spd')})`,loop:true,interp:'linear',frames:g.frames};
+    api('/api/simulate',{frames:w.frames,loop:true,interp:'linear',loops:n||4}).then(tr=>startTraj(tr,'phys')).catch(()=>{});
+    // gyro bias: measured while the legs move to the first keyframe (the pig is not turning then)
+    heading.ref={t:performance.now(),yaw:yaw};heading.int=0;
+    w.onStart=()=>{if(yaw!=null&&heading.ref?.yaw!=null){const dt=(performance.now()-heading.ref.t)/1000;heading.bias=dt>1?(yaw-heading.ref.yaw)/dt:0}heading.ref={t:performance.now()};heading.target=yaw==null?0:yaw;heading.bias=heading.bias||0;yawLog=[]};
+    w.onEnd=async()=>{walking=false;await poseSpeed(300);await send(poseLine(neutralPose()));log('Walk finished; back to standing.');bstate('Standing · holding all 8 legs','hold')};
+    const L=t=>sample(gl.frames,t,true,true),R=t=>sample(gr.frames,t,true,true);
+    const poseAt=t=>{const p=sample(g.frames,t,true,true);let u=steerMode;
+      if(steerMode===0&&$('hold').checked&&imuSeen&&yaw!=null){const err=yawNow()-heading.target;heading.int=Math.max(-60,Math.min(60,heading.int+err*0.02));u=Math.max(-0.8,Math.min(0.8,-(err/12+heading.int/120)));yawLog.push([t.toFixed(2),err.toFixed(2),u.toFixed(2)])}
+      if(u>0)return lerpPose(p,L(t),u,'L');if(u<0)return lerpPose(p,R(t),-u,'R');return p};
+    walking=true;setSteer(0);await playOnLegs(w,n||100000,poseAt)}catch(e){log('Walk failed: '+e.message);goUI()}};
+$('goHalt').onclick=async()=>{stopLegs();walking=false;await poseSpeed(300);await send(poseLine(neutralPose()));bstate('Standing · holding all 8 legs','hold');log('Stopped walking; easing back to standing.');goUI()};
+// lie down / stand up (planned in the sim: legs step outward one at a time, then the body lowers; hooves never slide)
+let lying=false;
+async function playNamed(name,then){const a=absolute(await api('/api/animations/'+name));a.name=name;a.onEnd=then;
+  api('/api/simulate',{frames:a.frames,loop:false}).then(tr=>startTraj(tr,'phys')).catch(()=>{});await playOnLegs(a,1)}
+$('goLie').onclick=async()=>{if(!askSafety())return;await playNamed('lie_down',async()=>{lying=true;standing=false;bstate('Lying down · holding','hold');log('Lying down.');goUI()})};
+$('goUp').onclick=async()=>{if(!askSafety())return;await playNamed('stand_up',async()=>{lying=false;standing=true;bstate('Standing · holding all 8 legs','hold');log('Standing up again.');goUI()})};
+$('tiltDl').onclick=()=>{const NL=String.fromCharCode(10);const csv=['time,tilt_deg,accel_g,guard_on,moving',...tiltLog.map(r=>r.join(','))].join(NL);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='robopig_tilt_log.csv';a.click()};
+$('advanced').onchange=()=>{document.body.classList.toggle('advanced',$('advanced').checked);if(!$('advanced').checked)tab('go')};
+function tab(t){for(const b of document.querySelectorAll('nav button'))b.classList.toggle('on',b.dataset.t===t);for(const d of document.querySelectorAll('.tab'))d.classList.toggle('on',d.id==='t-'+t);ui()}
+document.querySelector('nav').onclick=e=>{const t=e.target.dataset.t;if(t)tab(t)};
+async function start(){
+  resize();requestAnimationFrame(loop);
+  try{M=await api('/api/model')}catch(e){$('loading').textContent='Server not running: start it with Open Dashboard.cmd';return}
+  J=M.joints;
+  const file=await api('/api/calibration');const local=loadLocal();
+  cal={};(file.joints||[]).forEach((c,i)=>cal[i]={...c});
+  if(!(file.joints||[]).length)cal=local;
+  else if(JSON.stringify(Object.values(local))!==JSON.stringify(Object.values(cal))&&Object.keys(local).length)log('This browser had different unsaved calibration values; the project file was loaded. (Paste/Load to restore the browser copy.)');
+  M.cal_names.forEach((n,i)=>cal[i]=cal[i]||{joint:n,ch:i});saveLocal();
+  pose=neutralPose();calTable();sliders();neutralInfo();gaitForm();await listAnims();keyTable();
+  $('calRep').textContent=M.calibration.report;
+  await buildRigs();resize();drawLive();ui();
+  goUI();log('Ready. Press 1 Connect board, then 2 Stand, then 3 Walk. Space = STOP.')}
+start();
+</script></body></html>

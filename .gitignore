@@ -1,0 +1,7 @@
+# Your pairing keys: never publish them
+pair_config.py
+# Radio-update progress files written by chunk_push.py
+chunks_*/
+__pycache__/
+*.pyc
+software/sim/out/

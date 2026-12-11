@@ -1,0 +1,73 @@
+{
+ "name": "pet_stand",
+ "loop": false,
+ "relative_to_neutral": true,
+ "notes": "touch reaction while standing: slow gentle side-to-side sway, hooves planted, ~3 mm dip per side",
+ "frames": [
+  {
+   "t": 0,
+   "pose": {
+    "FL_hip": 0.0,
+    "FL_knee": -0.0,
+    "RL_hip": 0.0,
+    "RL_knee": -0.0,
+    "FR_hip": 0.0,
+    "FR_knee": -0.0,
+    "RR_hip": 0.0,
+    "RR_knee": -0.0
+   }
+  },
+  {
+   "t": 1.0,
+   "pose": {
+    "FL_hip": 3.67,
+    "FL_knee": -7.7,
+    "RL_hip": 4.02,
+    "RL_knee": -7.52,
+    "FR_hip": 0.0,
+    "FR_knee": -0.0,
+    "RR_hip": 0.0,
+    "RR_knee": -0.0
+   }
+  },
+  {
+   "t": 2.2,
+   "pose": {
+    "FL_hip": 0.0,
+    "FL_knee": -0.0,
+    "RL_hip": 0.0,
+    "RL_knee": -0.0,
+    "FR_hip": 3.67,
+    "FR_knee": -7.7,
+    "RR_hip": 4.02,
+    "RR_knee": -7.52
+   }
+  },
+  {
+   "t": 3.4,
+   "pose": {
+    "FL_hip": 2.62,
+    "FL_knee": -5.5,
+    "RL_hip": 2.88,
+    "RL_knee": -5.38,
+    "FR_hip": 0.0,
+    "FR_knee": -0.0,
+    "RR_hip": 0.0,
+    "RR_knee": -0.0
+   }
+  },
+  {
+   "t": 4.4,
+   "pose": {
+    "FL_hip": 0.0,
+    "FL_knee": -0.0,
+    "RL_hip": 0.0,
+    "RL_knee": -0.0,
+    "FR_hip": 0.0,
+    "FR_knee": -0.0,
+    "RR_hip": 0.0,
+    "RR_knee": -0.0
+   }
+  }
+ ]
+}

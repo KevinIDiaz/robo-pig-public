@@ -1,0 +1,2606 @@
+{
+ "source_document": "Robot_NEUTRAL_standing_DEC7_current",
+ "total_grams": 1299.5,
+ "com_world_mm": [
+  1.3,
+  -0.1,
+  8.8
+ ],
+ "links": {
+  "torso": {
+   "grams": 820.9,
+   "com_link_mm": [
+    1.96,
+    -0.12,
+    28.85
+   ]
+  },
+  "head": {
+   "grams": 46.5,
+   "com_link_mm": [
+    7.84,
+    -0.0,
+    23.14
+   ]
+  },
+  "FL_upper": {
+   "grams": 89.0,
+   "com_link_mm": [
+    -11.03,
+    -13.86,
+    -43.82
+   ]
+  },
+  "FL_lower": {
+   "grams": 18.8,
+   "com_link_mm": [
+    8.38,
+    4.83,
+    -21.33
+   ]
+  },
+  "FR_upper": {
+   "grams": 89.0,
+   "com_link_mm": [
+    -11.03,
+    13.86,
+    -43.82
+   ]
+  },
+  "FR_lower": {
+   "grams": 18.8,
+   "com_link_mm": [
+    8.38,
+    -4.83,
+    -21.33
+   ]
+  },
+  "RL_upper": {
+   "grams": 89.4,
+   "com_link_mm": [
+    -11.2,
+    -13.88,
+    -43.87
+   ]
+  },
+  "RL_lower": {
+   "grams": 18.8,
+   "com_link_mm": [
+    8.38,
+    4.83,
+    -21.33
+   ]
+  },
+  "RR_upper": {
+   "grams": 89.4,
+   "com_link_mm": [
+    -11.2,
+    13.88,
+    -43.87
+   ]
+  },
+  "RR_lower": {
+   "grams": 18.8,
+   "com_link_mm": [
+    8.38,
+    -4.83,
+    -21.33
+   ]
+  }
+ },
+ "legs": {
+  "FL": {
+   "hip": [
+    0.055,
+    0.07200000000000001,
+    0.013999999999999999
+   ],
+   "knee": [
+    0.035,
+    0.07200000000000001,
+    -0.036000000000000004
+   ],
+   "sole_world_at_zero": [
+    0.05500000000000001,
+    0.07799999999999999,
+    -0.08900000000000001
+   ],
+   "sole_in_lower": [
+    0.020000000000000004,
+    0.005999999999999978,
+    -0.053000000000000005
+   ]
+  },
+  "FR": {
+   "hip": [
+    0.055,
+    -0.07200000000000001,
+    0.013999999999999999
+   ],
+   "knee": [
+    0.035,
+    -0.07200000000000001,
+    -0.036000000000000004
+   ],
+   "sole_world_at_zero": [
+    0.05500000000000001,
+    -0.07799999999999999,
+    -0.08900000000000001
+   ],
+   "sole_in_lower": [
+    0.020000000000000004,
+    -0.005999999999999978,
+    -0.053000000000000005
+   ]
+  },
+  "RL": {
+   "hip": [
+    -0.055,
+    0.07200000000000001,
+    0.013999999999999999
+   ],
+   "knee": [
+    -0.075,
+    0.07200000000000001,
+    -0.036000000000000004
+   ],
+   "sole_world_at_zero": [
+    -0.055000000000000014,
+    0.07799999999999999,
+    -0.08900000000000001
+   ],
+   "sole_in_lower": [
+    0.019999999999999983,
+    0.005999999999999978,
+    -0.053000000000000005
+   ]
+  },
+  "RR": {
+   "hip": [
+    -0.055,
+    -0.07200000000000001,
+    0.013999999999999999
+   ],
+   "knee": [
+    -0.075,
+    -0.07200000000000001,
+    -0.036000000000000004
+   ],
+   "sole_world_at_zero": [
+    -0.055000000000000014,
+    -0.07799999999999999,
+    -0.08900000000000001
+   ],
+   "sole_in_lower": [
+    0.019999999999999983,
+    -0.005999999999999978,
+    -0.053000000000000005
+   ]
+  }
+ },
+ "joints": {
+  "Head yaw - MS60": {
+   "origin_cm": [
+    10.0,
+    0.0,
+    3.45
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "min_deg": -10.0,
+   "max_deg": 10.0
+  },
+  "FL J1 hip": {
+   "origin_cm": [
+    5.5,
+    7.2,
+    1.4
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "min_deg": -38.0,
+   "max_deg": 28.0
+  },
+  "FL J2 knee": {
+   "origin_cm": [
+    3.5,
+    7.2,
+    -3.6
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "min_deg": -28.0,
+   "max_deg": 28.0
+  },
+  "FR J1 hip": {
+   "origin_cm": [
+    5.5,
+    -7.2,
+    1.4
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "min_deg": -38.0,
+   "max_deg": 28.0
+  },
+  "FR J2 knee": {
+   "origin_cm": [
+    3.5,
+    -7.2,
+    -3.6
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "min_deg": -28.0,
+   "max_deg": 28.0
+  },
+  "RL J1 hip": {
+   "origin_cm": [
+    -5.5,
+    7.2,
+    1.4
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "min_deg": -38.0,
+   "max_deg": 28.0
+  },
+  "RL J2 knee": {
+   "origin_cm": [
+    -7.5,
+    7.2,
+    -3.6
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "min_deg": -28.0,
+   "max_deg": 28.0
+  },
+  "RR J1 hip": {
+   "origin_cm": [
+    -5.5,
+    -7.2,
+    1.4
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "min_deg": -38.0,
+   "max_deg": 28.0
+  },
+  "RR J2 knee": {
+   "origin_cm": [
+    -7.5,
+    -7.2,
+    -3.6
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "min_deg": -28.0,
+   "max_deg": 28.0
+  }
+ },
+ "bodies": [
+  {
+   "link": "torso",
+   "occurrence": "Neck_support:1",
+   "body": "Body1",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 1.67,
+   "cad_volume_cm3": 1.35,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "Speaker_mount:1",
+   "body": "Body1",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 1.81,
+   "cad_volume_cm3": 1.46,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "Speaker_keeper:1",
+   "body": "Body1",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 0.59,
+   "cad_volume_cm3": 0.477,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "Electronics_deck:1",
+   "body": "Body4",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 17.21,
+   "cad_volume_cm3": 13.876,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "Shell_spacer_-15_-35:1",
+   "body": "Shell_spacer_-15_-35 - DEVELOPMENT",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 0.68,
+   "cad_volume_cm3": 0.551,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "Shell_spacer_-15_35:1",
+   "body": "Shell_spacer_-15_35 - DEVELOPMENT",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 0.68,
+   "cad_volume_cm3": 0.551,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "Shell_spacer_15_-35:1",
+   "body": "Shell_spacer_15_-35 - DEVELOPMENT",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 0.68,
+   "cad_volume_cm3": 0.551,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "Shell_spacer_15_35:1",
+   "body": "Shell_spacer_15_35 - DEVELOPMENT",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 0.68,
+   "cad_volume_cm3": 0.551,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "PCA9685_PCB:1",
+   "body": "Body1",
+   "rule": "PCA9685 board",
+   "grams": 5.0,
+   "cad_volume_cm3": 2.509,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "PCA9685_servo_headers:1",
+   "body": "Body1",
+   "rule": "headers",
+   "grams": 3.0,
+   "cad_volume_cm3": 2.499,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "PCA9685_terminal:1",
+   "body": "Body1",
+   "rule": "terminal",
+   "grams": 1.5,
+   "cad_volume_cm3": 0.64,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "PCA9685_capacitor:1",
+   "body": "Body1",
+   "rule": "capacitor",
+   "grams": 1.0,
+   "cad_volume_cm3": 0.332,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "Distribution_fuse_RESERVE:1",
+   "body": "Distribution_fuse_RESERVE - R9 service repair candidate",
+   "rule": "fuse holder, estimate",
+   "grams": 5.0,
+   "cad_volume_cm3": 4.0,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "NKK_JWMW12RAA_REFERENCE:1",
+   "body": "Body1",
+   "rule": "switch, estimate",
+   "grams": 8.0,
+   "cad_volume_cm3": 9.797,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "Switch_terminal_REFERENCE_-67:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 0.13,
+   "cad_volume_cm3": 0.017,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "Switch_terminal_REFERENCE_-59:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 0.13,
+   "cad_volume_cm3": 0.017,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "Switch_terminal_REFERENCE_-51:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 0.13,
+   "cad_volume_cm3": 0.017,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "Walker structural chassis:1",
+   "body": "P10 chassis - no rail (print 05_P10_no_rail)",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 104.02,
+   "cad_volume_cm3": 83.887,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "UBEC25 servo regulator - candidate envelope:1",
+   "body": "Body1",
+   "rule": "8 A UBEC + 5 V UBEC, estimate",
+   "grams": 35.0,
+   "cad_volume_cm3": 38.914,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "head",
+   "occurrence": "Minipig face - yaw carrier neutral:1",
+   "body": "Body1",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 37.26,
+   "cad_volume_cm3": 30.045,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "MS60 head servo - reference envelope:1",
+   "body": "Body1",
+   "rule": "head servo, estimate (not weighed)",
+   "grams": 13.0,
+   "cad_volume_cm3": 6.758,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "head",
+   "occurrence": "HEAD_YAW horn - V10 reference only:1",
+   "body": "Body1",
+   "rule": "aluminium disc horn",
+   "grams": 0.75,
+   "cad_volume_cm3": 0.277,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "PET_1 conductive PLA electrode:1",
+   "body": "PET_1 conductive PLA electrode - DEVELOPMENT",
+   "rule": "conductive PLA",
+   "grams": 5.88,
+   "cad_volume_cm3": 5.114,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "PET_1 captive keeper:1",
+   "body": "PET_1 captive keeper - DEVELOPMENT",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 10.45,
+   "cad_volume_cm3": 8.427,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "head",
+   "occurrence": "Head yaw carrier - horn fit study:1",
+   "body": "Body1",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 8.2,
+   "cad_volume_cm3": 6.612,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "head",
+   "occurrence": "Head yaw carrier - horn fit study:1",
+   "body": "CNC Kitchen supplier - Moving keeper station 1, M2 insert",
+   "rule": "steel/brass hardware",
+   "grams": 0.09,
+   "cad_volume_cm3": 0.011,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "head",
+   "occurrence": "Head yaw carrier - horn fit study:1",
+   "body": "CNC Kitchen supplier - Moving keeper station 2, M2 insert",
+   "rule": "steel/brass hardware",
+   "grams": 0.09,
+   "cad_volume_cm3": 0.011,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "head",
+   "occurrence": "Head yaw carrier - horn fit study:1",
+   "body": "CNC Kitchen supplier - Moving keeper station 3, M2 insert",
+   "rule": "steel/brass hardware",
+   "grams": 0.09,
+   "cad_volume_cm3": 0.011,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "head",
+   "occurrence": "Head yaw carrier - horn fit study:1",
+   "body": "CNC Kitchen supplier - Moving keeper station 4, M2 insert",
+   "rule": "steel/brass hardware",
+   "grams": 0.09,
+   "cad_volume_cm3": 0.011,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "Willow head servo case cover:1",
+   "body": "Body1",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 4.64,
+   "cad_volume_cm3": 3.74,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R5 MS60 neck collar with enclosed stops:1",
+   "body": "Body1",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 4.6,
+   "cad_volume_cm3": 3.711,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "FL_Hip_Frame:1",
+   "body": "FL_HIP_GUARD_-1 NOTCHED",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 0.98,
+   "cad_volume_cm3": 0.79,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "FL_Hip_Frame:1",
+   "body": "FL_HIP_GUARD_1 NOTCHED",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 1.57,
+   "cad_volume_cm3": 1.266,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "FL_Hip_Frame:1",
+   "body": "FL_Hip_Frame - captive deck candidate",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 17.14,
+   "cad_volume_cm3": 13.821,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "FL_Hip_Frame:1",
+   "body": "CNC Kitchen M3 FL Hip 42.4",
+   "rule": "steel/brass hardware",
+   "grams": 0.32,
+   "cad_volume_cm3": 0.041,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "FL_Hip_Frame:1",
+   "body": "CNC Kitchen M3 FL Hip 67.6",
+   "rule": "steel/brass hardware",
+   "grams": 0.32,
+   "cad_volume_cm3": 0.041,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "FL_Hip_Cheek:1",
+   "body": "FL_Hip cheek base",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 2.47,
+   "cad_volume_cm3": 1.994,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "FL_Hip_Cheek:1",
+   "body": "FL_Hip pin keeper",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 3.47,
+   "cad_volume_cm3": 2.8,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "FL_Hip_MG996R nominal envelope:1",
+   "body": "Body1",
+   "rule": "MG996R datasheet 55 g",
+   "grams": 55.0,
+   "cad_volume_cm3": 31.179,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "FL_Hip_Axle_kit:1",
+   "body": "FL_Hip clevis axle gauge",
+   "rule": "steel/brass hardware",
+   "grams": 0.87,
+   "cad_volume_cm3": 0.11,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FL_upper",
+   "occurrence": "FL_Upper_Link:1",
+   "body": "FL_local_-1_GUARD_PROTOTYPE NOTCHED",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 0.98,
+   "cad_volume_cm3": 0.79,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FL_upper",
+   "occurrence": "FL_Upper_Link:1",
+   "body": "FL_local_1_GUARD_PROTOTYPE NOTCHED",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 1.57,
+   "cad_volume_cm3": 1.266,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FL_upper",
+   "occurrence": "FL_Upper_Link:1",
+   "body": "FL_Hip horn backed spacer",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 0.1,
+   "cad_volume_cm3": 0.079,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FL_upper",
+   "occurrence": "FL_Upper_Link:1",
+   "body": "FL integrated knee support",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 19.01,
+   "cad_volume_cm3": 15.331,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FL_upper",
+   "occurrence": "FL_Upper_Link:1",
+   "body": "CNC Kitchen M3 FL Knee 22.4",
+   "rule": "steel/brass hardware",
+   "grams": 0.32,
+   "cad_volume_cm3": 0.041,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FL_upper",
+   "occurrence": "FL_Upper_Link:1",
+   "body": "CNC Kitchen M3 FL Knee 47.6",
+   "rule": "steel/brass hardware",
+   "grams": 0.32,
+   "cad_volume_cm3": 0.041,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FL_upper",
+   "occurrence": "FL_Hip_Horn:1",
+   "body": "Body1",
+   "rule": "aluminium disc horn",
+   "grams": 1.99,
+   "cad_volume_cm3": 0.739,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "FL_Hip_Bearing:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 1.37,
+   "cad_volume_cm3": 0.173,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FL_upper",
+   "occurrence": "FL_Knee_Cheek:1",
+   "body": "FL_Knee cheek base",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 2.74,
+   "cad_volume_cm3": 2.21,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FL_upper",
+   "occurrence": "FL_Knee_Cheek:1",
+   "body": "FL_Knee pin keeper",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 4.72,
+   "cad_volume_cm3": 3.807,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FL_upper",
+   "occurrence": "FL_Knee_MG996R nominal envelope:1",
+   "body": "Body1",
+   "rule": "MG996R datasheet 55 g",
+   "grams": 55.0,
+   "cad_volume_cm3": 31.179,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FL_upper",
+   "occurrence": "FL_Knee_Axle_kit:1",
+   "body": "FL_Knee clevis axle gauge",
+   "rule": "steel/brass hardware",
+   "grams": 0.87,
+   "cad_volume_cm3": 0.11,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FL_lower",
+   "occurrence": "FL_Lower_Hoof_Link:1",
+   "body": "FL_Knee horn backed spacer",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 0.1,
+   "cad_volume_cm3": 0.079,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FL_lower",
+   "occurrence": "FL_Lower_Hoof_Link:1",
+   "body": "FL_Lower_Hoof_Link",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 16.74,
+   "cad_volume_cm3": 13.5,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FL_lower",
+   "occurrence": "FL_Knee_Horn:1",
+   "body": "Body1",
+   "rule": "aluminium disc horn",
+   "grams": 1.99,
+   "cad_volume_cm3": 0.739,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FL_upper",
+   "occurrence": "FL_Knee_Bearing:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 1.37,
+   "cad_volume_cm3": 0.173,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "FR_Hip_Frame:1",
+   "body": "FR_HIP_GUARD_-1 NOTCHED",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 0.98,
+   "cad_volume_cm3": 0.79,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "FR_Hip_Frame:1",
+   "body": "FR_HIP_GUARD_1 NOTCHED",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 1.57,
+   "cad_volume_cm3": 1.266,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "FR_Hip_Frame:1",
+   "body": "FR_Hip_Frame - captive deck candidate",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 17.14,
+   "cad_volume_cm3": 13.821,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "FR_Hip_Frame:1",
+   "body": "CNC Kitchen M3 FR Hip 42.4",
+   "rule": "steel/brass hardware",
+   "grams": 0.32,
+   "cad_volume_cm3": 0.041,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "FR_Hip_Frame:1",
+   "body": "CNC Kitchen M3 FR Hip 67.6",
+   "rule": "steel/brass hardware",
+   "grams": 0.32,
+   "cad_volume_cm3": 0.041,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "FR_Hip_Cheek:1",
+   "body": "FR_Hip cheek base",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 2.47,
+   "cad_volume_cm3": 1.994,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "FR_Hip_Cheek:1",
+   "body": "FR_Hip pin keeper",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 3.47,
+   "cad_volume_cm3": 2.8,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "FR_Hip_MG996R nominal envelope:1",
+   "body": "Body1",
+   "rule": "MG996R datasheet 55 g",
+   "grams": 55.0,
+   "cad_volume_cm3": 31.179,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "FR_Hip_Axle_kit:1",
+   "body": "FR_Hip clevis axle gauge",
+   "rule": "steel/brass hardware",
+   "grams": 0.87,
+   "cad_volume_cm3": 0.11,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FR_upper",
+   "occurrence": "FR_Upper_Link:1",
+   "body": "FR_local_-1_GUARD_PROTOTYPE NOTCHED",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 0.98,
+   "cad_volume_cm3": 0.79,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FR_upper",
+   "occurrence": "FR_Upper_Link:1",
+   "body": "FR_local_1_GUARD_PROTOTYPE NOTCHED",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 1.57,
+   "cad_volume_cm3": 1.266,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FR_upper",
+   "occurrence": "FR_Upper_Link:1",
+   "body": "FR_Hip horn backed spacer",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 0.1,
+   "cad_volume_cm3": 0.079,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FR_upper",
+   "occurrence": "FR_Upper_Link:1",
+   "body": "FR integrated knee support",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 19.01,
+   "cad_volume_cm3": 15.331,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FR_upper",
+   "occurrence": "FR_Upper_Link:1",
+   "body": "CNC Kitchen M3 FR Knee 22.4",
+   "rule": "steel/brass hardware",
+   "grams": 0.32,
+   "cad_volume_cm3": 0.041,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FR_upper",
+   "occurrence": "FR_Upper_Link:1",
+   "body": "CNC Kitchen M3 FR Knee 47.6",
+   "rule": "steel/brass hardware",
+   "grams": 0.32,
+   "cad_volume_cm3": 0.041,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FR_upper",
+   "occurrence": "FR_Hip_Horn:1",
+   "body": "Body1",
+   "rule": "aluminium disc horn",
+   "grams": 1.99,
+   "cad_volume_cm3": 0.739,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "FR_Hip_Bearing:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 1.37,
+   "cad_volume_cm3": 0.173,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FR_upper",
+   "occurrence": "FR_Knee_Cheek:1",
+   "body": "FR_Knee cheek base",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 2.74,
+   "cad_volume_cm3": 2.21,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FR_upper",
+   "occurrence": "FR_Knee_Cheek:1",
+   "body": "FR_Knee pin keeper",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 4.72,
+   "cad_volume_cm3": 3.806,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FR_upper",
+   "occurrence": "FR_Knee_MG996R nominal envelope:1",
+   "body": "Body1",
+   "rule": "MG996R datasheet 55 g",
+   "grams": 55.0,
+   "cad_volume_cm3": 31.179,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FR_upper",
+   "occurrence": "FR_Knee_Axle_kit:1",
+   "body": "FR_Knee clevis axle gauge",
+   "rule": "steel/brass hardware",
+   "grams": 0.87,
+   "cad_volume_cm3": 0.11,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FR_lower",
+   "occurrence": "FR_Lower_Hoof_Link:1",
+   "body": "FR_Knee horn backed spacer",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 0.1,
+   "cad_volume_cm3": 0.079,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FR_lower",
+   "occurrence": "FR_Lower_Hoof_Link:1",
+   "body": "FR_Lower_Hoof_Link",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 16.74,
+   "cad_volume_cm3": 13.5,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FR_lower",
+   "occurrence": "FR_Knee_Horn:1",
+   "body": "Body1",
+   "rule": "aluminium disc horn",
+   "grams": 1.99,
+   "cad_volume_cm3": 0.739,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "FR_upper",
+   "occurrence": "FR_Knee_Bearing:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 1.37,
+   "cad_volume_cm3": 0.173,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "RL_Hip_Frame:1",
+   "body": "RL_HIP_GUARD_-1 NOTCHED",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 0.98,
+   "cad_volume_cm3": 0.79,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "RL_Hip_Frame:1",
+   "body": "RL_HIP_GUARD_1 NOTCHED",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 1.57,
+   "cad_volume_cm3": 1.266,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "RL_Hip_Frame:1",
+   "body": "RL_Hip_Frame - captive deck candidate",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 17.14,
+   "cad_volume_cm3": 13.821,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "RL_Hip_Frame:1",
+   "body": "CNC Kitchen M3 RL Hip -67.6",
+   "rule": "steel/brass hardware",
+   "grams": 0.32,
+   "cad_volume_cm3": 0.041,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "RL_Hip_Frame:1",
+   "body": "CNC Kitchen M3 RL Hip -42.4",
+   "rule": "steel/brass hardware",
+   "grams": 0.32,
+   "cad_volume_cm3": 0.041,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "RL_Hip_Cheek:1",
+   "body": "RL_Hip cheek base",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 2.47,
+   "cad_volume_cm3": 1.994,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "RL_Hip_Cheek:1",
+   "body": "RL_Hip pin keeper",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 3.47,
+   "cad_volume_cm3": 2.8,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "RL_Hip_MG996R nominal envelope:1",
+   "body": "Body1",
+   "rule": "MG996R datasheet 55 g",
+   "grams": 55.0,
+   "cad_volume_cm3": 31.179,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "RL_Hip_Axle_kit:1",
+   "body": "RL_Hip clevis axle gauge",
+   "rule": "steel/brass hardware",
+   "grams": 0.87,
+   "cad_volume_cm3": 0.11,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RL_upper",
+   "occurrence": "RL_Upper_Link:1",
+   "body": "RL_local_-1_GUARD_PROTOTYPE NOTCHED",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 0.98,
+   "cad_volume_cm3": 0.79,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RL_upper",
+   "occurrence": "RL_Upper_Link:1",
+   "body": "RL_local_1_GUARD_PROTOTYPE NOTCHED",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 1.57,
+   "cad_volume_cm3": 1.266,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RL_upper",
+   "occurrence": "RL_Upper_Link:1",
+   "body": "RL_Hip horn backed spacer",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 0.1,
+   "cad_volume_cm3": 0.079,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RL_upper",
+   "occurrence": "RL_Upper_Link:1",
+   "body": "Body3",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 19.39,
+   "cad_volume_cm3": 15.64,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RL_upper",
+   "occurrence": "RL_Upper_Link:1",
+   "body": "CNC Kitchen M3 RL Knee -87.6",
+   "rule": "steel/brass hardware",
+   "grams": 0.32,
+   "cad_volume_cm3": 0.041,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RL_upper",
+   "occurrence": "RL_Upper_Link:1",
+   "body": "CNC Kitchen M3 RL Knee -62.4",
+   "rule": "steel/brass hardware",
+   "grams": 0.32,
+   "cad_volume_cm3": 0.041,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RL_upper",
+   "occurrence": "RL_Hip_Horn:1",
+   "body": "Body1",
+   "rule": "aluminium disc horn",
+   "grams": 1.99,
+   "cad_volume_cm3": 0.739,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "RL_Hip_Bearing:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 1.37,
+   "cad_volume_cm3": 0.173,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RL_upper",
+   "occurrence": "RL_Knee_Cheek:1",
+   "body": "RL_Knee cheek base",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 2.74,
+   "cad_volume_cm3": 2.21,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RL_upper",
+   "occurrence": "RL_Knee_Cheek:1",
+   "body": "RL_Knee pin keeper",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 4.72,
+   "cad_volume_cm3": 3.807,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RL_upper",
+   "occurrence": "RL_Knee_MG996R nominal envelope:1",
+   "body": "Body2",
+   "rule": "MG996R datasheet 55 g",
+   "grams": 55.0,
+   "cad_volume_cm3": 31.179,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RL_upper",
+   "occurrence": "RL_Knee_Axle_kit:1",
+   "body": "RL_Knee clevis axle gauge",
+   "rule": "steel/brass hardware",
+   "grams": 0.87,
+   "cad_volume_cm3": 0.11,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RL_lower",
+   "occurrence": "RL_Lower_Hoof_Link:1",
+   "body": "RL_Knee horn backed spacer",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 0.1,
+   "cad_volume_cm3": 0.079,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RL_lower",
+   "occurrence": "RL_Lower_Hoof_Link:1",
+   "body": "Body3",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 16.74,
+   "cad_volume_cm3": 13.5,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RL_lower",
+   "occurrence": "RL_Knee_Horn:1",
+   "body": "Body2",
+   "rule": "aluminium disc horn",
+   "grams": 1.99,
+   "cad_volume_cm3": 0.739,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RL_upper",
+   "occurrence": "RL_Knee_Bearing:1",
+   "body": "Body2",
+   "rule": "steel/brass hardware",
+   "grams": 1.37,
+   "cad_volume_cm3": 0.173,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "RR_Hip_Frame:1",
+   "body": "RR_HIP_GUARD_-1 NOTCHED",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 0.98,
+   "cad_volume_cm3": 0.79,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "RR_Hip_Frame:1",
+   "body": "RR_HIP_GUARD_1 NOTCHED",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 1.57,
+   "cad_volume_cm3": 1.266,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "RR_Hip_Frame:1",
+   "body": "RR_Hip_Frame - captive deck candidate",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 17.14,
+   "cad_volume_cm3": 13.821,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "RR_Hip_Frame:1",
+   "body": "CNC Kitchen M3 RR Hip -67.6",
+   "rule": "steel/brass hardware",
+   "grams": 0.32,
+   "cad_volume_cm3": 0.041,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "RR_Hip_Frame:1",
+   "body": "CNC Kitchen M3 RR Hip -42.4",
+   "rule": "steel/brass hardware",
+   "grams": 0.32,
+   "cad_volume_cm3": 0.041,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "RR_Hip_Cheek:1",
+   "body": "RR_Hip cheek base",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 2.47,
+   "cad_volume_cm3": 1.994,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "RR_Hip_Cheek:1",
+   "body": "RR_Hip pin keeper",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 3.47,
+   "cad_volume_cm3": 2.8,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "RR_Hip_MG996R nominal envelope:1",
+   "body": "Body1",
+   "rule": "MG996R datasheet 55 g",
+   "grams": 55.0,
+   "cad_volume_cm3": 31.179,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "RR_Hip_Axle_kit:1",
+   "body": "RR_Hip clevis axle gauge",
+   "rule": "steel/brass hardware",
+   "grams": 0.87,
+   "cad_volume_cm3": 0.11,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RR_upper",
+   "occurrence": "RR_Upper_Link:1",
+   "body": "RR_local_-1_GUARD_PROTOTYPE NOTCHED",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 0.98,
+   "cad_volume_cm3": 0.79,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RR_upper",
+   "occurrence": "RR_Upper_Link:1",
+   "body": "RR_local_1_GUARD_PROTOTYPE NOTCHED",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 1.57,
+   "cad_volume_cm3": 1.266,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RR_upper",
+   "occurrence": "RR_Upper_Link:1",
+   "body": "RR_Hip horn backed spacer",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 0.1,
+   "cad_volume_cm3": 0.079,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RR_upper",
+   "occurrence": "RR_Upper_Link:1",
+   "body": "Body3",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 19.39,
+   "cad_volume_cm3": 15.64,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RR_upper",
+   "occurrence": "RR_Upper_Link:1",
+   "body": "CNC Kitchen M3 RR Knee -87.6",
+   "rule": "steel/brass hardware",
+   "grams": 0.32,
+   "cad_volume_cm3": 0.041,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RR_upper",
+   "occurrence": "RR_Upper_Link:1",
+   "body": "CNC Kitchen M3 RR Knee -62.4",
+   "rule": "steel/brass hardware",
+   "grams": 0.32,
+   "cad_volume_cm3": 0.041,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RR_upper",
+   "occurrence": "RR_Hip_Horn:1",
+   "body": "Body1",
+   "rule": "aluminium disc horn",
+   "grams": 1.99,
+   "cad_volume_cm3": 0.739,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "RR_Hip_Bearing:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 1.37,
+   "cad_volume_cm3": 0.173,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RR_upper",
+   "occurrence": "RR_Knee_Cheek:1",
+   "body": "RR_Knee cheek base",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 2.74,
+   "cad_volume_cm3": 2.21,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RR_upper",
+   "occurrence": "RR_Knee_Cheek:1",
+   "body": "RR_Knee pin keeper",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 4.72,
+   "cad_volume_cm3": 3.806,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RR_upper",
+   "occurrence": "RR_Knee_MG996R nominal envelope:1",
+   "body": "Body2",
+   "rule": "MG996R datasheet 55 g",
+   "grams": 55.0,
+   "cad_volume_cm3": 31.179,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RR_upper",
+   "occurrence": "RR_Knee_Axle_kit:1",
+   "body": "RR_Knee clevis axle gauge",
+   "rule": "steel/brass hardware",
+   "grams": 0.87,
+   "cad_volume_cm3": 0.11,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RR_lower",
+   "occurrence": "RR_Lower_Hoof_Link:1",
+   "body": "RR_Knee horn backed spacer",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 0.1,
+   "cad_volume_cm3": 0.079,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RR_lower",
+   "occurrence": "RR_Lower_Hoof_Link:1",
+   "body": "Body3",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 16.74,
+   "cad_volume_cm3": 13.5,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RR_lower",
+   "occurrence": "RR_Knee_Horn:1",
+   "body": "Body2",
+   "rule": "aluminium disc horn",
+   "grams": 1.99,
+   "cad_volume_cm3": 0.739,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "RR_upper",
+   "occurrence": "RR_Knee_Bearing:1",
+   "body": "Body2",
+   "rule": "steel/brass hardware",
+   "grams": 1.37,
+   "cad_volume_cm3": 0.173,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 retained lower shell:1",
+   "body": "R9 retained lower shell - DEVELOPMENT",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 104.25,
+   "cad_volume_cm3": 84.071,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 retained lower shell:1",
+   "body": "CNC Kitchen supplier - Fixed keeper station 1, M2 insert",
+   "rule": "steel/brass hardware",
+   "grams": 0.09,
+   "cad_volume_cm3": 0.011,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 retained lower shell:1",
+   "body": "CNC Kitchen supplier - Fixed keeper station 2, M2 insert",
+   "rule": "steel/brass hardware",
+   "grams": 0.09,
+   "cad_volume_cm3": 0.011,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 retained lower shell:1",
+   "body": "CNC Kitchen supplier - Fixed keeper station 3, M2 insert",
+   "rule": "steel/brass hardware",
+   "grams": 0.09,
+   "cad_volume_cm3": 0.011,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 deck FL screw - dimensional reference:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 1.03,
+   "cad_volume_cm3": 0.13,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 deck FL captive_washer - dimensional reference:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 0.18,
+   "cad_volume_cm3": 0.023,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 deck FL nut - dimensional reference:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 0.27,
+   "cad_volume_cm3": 0.034,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 deck FR screw - dimensional reference:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 1.03,
+   "cad_volume_cm3": 0.13,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 deck FR captive_washer - dimensional reference:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 0.18,
+   "cad_volume_cm3": 0.023,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 deck FR nut - dimensional reference:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 0.27,
+   "cad_volume_cm3": 0.034,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 deck RL screw - dimensional reference:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 1.03,
+   "cad_volume_cm3": 0.13,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 deck RL captive_washer - dimensional reference:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 0.18,
+   "cad_volume_cm3": 0.023,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 deck RL nut - dimensional reference:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 0.27,
+   "cad_volume_cm3": 0.034,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 deck RR screw - dimensional reference:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 1.03,
+   "cad_volume_cm3": 0.13,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 deck RR captive_washer - dimensional reference:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 0.18,
+   "cad_volume_cm3": 0.023,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 deck RR nut - dimensional reference:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 0.27,
+   "cad_volume_cm3": 0.034,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 removable crown:1",
+   "body": "R9 removable crown - DEVELOPMENT",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 35.29,
+   "cad_volume_cm3": 28.456,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 touch lead clamp:1",
+   "body": "R9 touch lead clamp - DEVELOPMENT",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 0.23,
+   "cad_volume_cm3": 0.186,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 crown_anchors_r5 anchor_-15_-35_insert_REFERENCE:1",
+   "body": "R9 crown_anchors_r5 anchor_-15_-35_insert_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.53,
+   "cad_volume_cm3": 0.067,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 crown_anchors_r5 anchor_-15_-35_M3x40_REFERENCE:1",
+   "body": "R9 crown_anchors_r5 anchor_-15_-35_M3x40_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 2.8,
+   "cad_volume_cm3": 0.354,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 crown_anchors_r5 anchor_-15_-35_washer_REFERENCE:1",
+   "body": "R9 crown_anchors_r5 anchor_-15_-35_washer_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.12,
+   "cad_volume_cm3": 0.015,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 crown_anchors_r5 anchor_-15_35_insert_REFERENCE:1",
+   "body": "R9 crown_anchors_r5 anchor_-15_35_insert_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.53,
+   "cad_volume_cm3": 0.067,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 crown_anchors_r5 anchor_-15_35_M3x40_REFERENCE:1",
+   "body": "R9 crown_anchors_r5 anchor_-15_35_M3x40_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 2.8,
+   "cad_volume_cm3": 0.354,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 crown_anchors_r5 anchor_-15_35_washer_REFERENCE:1",
+   "body": "R9 crown_anchors_r5 anchor_-15_35_washer_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.12,
+   "cad_volume_cm3": 0.015,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 crown_anchors_r5 anchor_15_-35_insert_REFERENCE:1",
+   "body": "R9 crown_anchors_r5 anchor_15_-35_insert_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.53,
+   "cad_volume_cm3": 0.067,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 crown_anchors_r5 anchor_15_-35_M3x40_REFERENCE:1",
+   "body": "R9 crown_anchors_r5 anchor_15_-35_M3x40_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 2.8,
+   "cad_volume_cm3": 0.354,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 crown_anchors_r5 anchor_15_-35_washer_REFERENCE:1",
+   "body": "R9 crown_anchors_r5 anchor_15_-35_washer_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.12,
+   "cad_volume_cm3": 0.015,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 crown_anchors_r5 anchor_15_35_insert_REFERENCE:1",
+   "body": "R9 crown_anchors_r5 anchor_15_35_insert_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.53,
+   "cad_volume_cm3": 0.067,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 crown_anchors_r5 anchor_15_35_M3x40_REFERENCE:1",
+   "body": "R9 crown_anchors_r5 anchor_15_35_M3x40_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 2.8,
+   "cad_volume_cm3": 0.354,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 crown_anchors_r5 anchor_15_35_washer_REFERENCE:1",
+   "body": "R9 crown_anchors_r5 anchor_15_35_washer_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.12,
+   "cad_volume_cm3": 0.015,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 crown_fasteners aft_left_insert_REFERENCE:1",
+   "body": "ruthex RX-M3x5.7 supplier solid",
+   "rule": "steel/brass hardware",
+   "grams": 0.31,
+   "cad_volume_cm3": 0.04,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 crown_fasteners aft_right_insert_REFERENCE:1",
+   "body": "ruthex RX-M3x5.7 supplier solid",
+   "rule": "steel/brass hardware",
+   "grams": 0.31,
+   "cad_volume_cm3": 0.04,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 crown_fasteners front_left_insert_REFERENCE:1",
+   "body": "ruthex RX-M3x5.7 supplier solid",
+   "rule": "steel/brass hardware",
+   "grams": 0.31,
+   "cad_volume_cm3": 0.04,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 crown_fasteners front_right_insert_REFERENCE:1",
+   "body": "ruthex RX-M3x5.7 supplier solid",
+   "rule": "steel/brass hardware",
+   "grams": 0.31,
+   "cad_volume_cm3": 0.04,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 crown_fasteners aft_left_retaining_washer:1",
+   "body": "R9 crown_fasteners aft_left_retaining_washer - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.18,
+   "cad_volume_cm3": 0.023,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 crown_fasteners aft_right_retaining_washer:1",
+   "body": "R9 crown_fasteners aft_right_retaining_washer - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.18,
+   "cad_volume_cm3": 0.023,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 crown_fasteners front_left_retaining_washer:1",
+   "body": "R9 crown_fasteners front_left_retaining_washer - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.18,
+   "cad_volume_cm3": 0.023,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 crown_fasteners front_right_retaining_washer:1",
+   "body": "R9 crown_fasteners front_right_retaining_washer - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.18,
+   "cad_volume_cm3": 0.023,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 crown_fasteners aft_left_screw:1",
+   "body": "R9 crown_fasteners aft_left_screw - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 1.03,
+   "cad_volume_cm3": 0.13,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 crown_fasteners aft_right_screw:1",
+   "body": "R9 crown_fasteners aft_right_screw - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 1.03,
+   "cad_volume_cm3": 0.13,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 crown_fasteners front_left_screw:1",
+   "body": "R9 crown_fasteners front_left_screw - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 1.03,
+   "cad_volume_cm3": 0.13,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 crown_fasteners front_right_screw:1",
+   "body": "R9 crown_fasteners front_right_screw - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 1.03,
+   "cad_volume_cm3": 0.13,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 patch_keeper_mounts -55_-28_M2x6_pan_REFERENCE:1",
+   "body": "R9 patch_keeper_mounts -55_-28_M2x6_pan_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.31,
+   "cad_volume_cm3": 0.039,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 patch_keeper_mounts -55_-28_RX_M2x4_REFERENCE:1",
+   "body": "ruthex RX-M2x4 supplier solid",
+   "rule": "steel/brass hardware",
+   "grams": 0.17,
+   "cad_volume_cm3": 0.021,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 patch_keeper_mounts -55_-28_washer_REFERENCE:1",
+   "body": "R9 patch_keeper_mounts -55_-28_washer_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.04,
+   "cad_volume_cm3": 0.005,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 patch_keeper_mounts -55_28_M2x6_pan_REFERENCE:1",
+   "body": "R9 patch_keeper_mounts -55_28_M2x6_pan_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.31,
+   "cad_volume_cm3": 0.039,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 patch_keeper_mounts -55_28_RX_M2x4_REFERENCE:1",
+   "body": "ruthex RX-M2x4 supplier solid",
+   "rule": "steel/brass hardware",
+   "grams": 0.17,
+   "cad_volume_cm3": 0.021,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 patch_keeper_mounts -55_28_washer_REFERENCE:1",
+   "body": "R9 patch_keeper_mounts -55_28_washer_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.04,
+   "cad_volume_cm3": 0.005,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 patch_keeper_mounts 5_-28_M2x6_pan_REFERENCE:1",
+   "body": "R9 patch_keeper_mounts 5_-28_M2x6_pan_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.31,
+   "cad_volume_cm3": 0.039,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 patch_keeper_mounts 5_-28_RX_M2x4_REFERENCE:1",
+   "body": "ruthex RX-M2x4 supplier solid",
+   "rule": "steel/brass hardware",
+   "grams": 0.17,
+   "cad_volume_cm3": 0.021,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 patch_keeper_mounts 5_-28_washer_REFERENCE:1",
+   "body": "R9 patch_keeper_mounts 5_-28_washer_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.04,
+   "cad_volume_cm3": 0.005,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 patch_keeper_mounts 5_28_M2x6_pan_REFERENCE:1",
+   "body": "R9 patch_keeper_mounts 5_28_M2x6_pan_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.31,
+   "cad_volume_cm3": 0.039,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 patch_keeper_mounts 5_28_RX_M2x4_REFERENCE:1",
+   "body": "ruthex RX-M2x4 supplier solid",
+   "rule": "steel/brass hardware",
+   "grams": 0.17,
+   "cad_volume_cm3": 0.021,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 patch_keeper_mounts 5_28_washer_REFERENCE:1",
+   "body": "R9 patch_keeper_mounts 5_28_washer_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.04,
+   "cad_volume_cm3": 0.005,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 patch_contact M2_washer_REFERENCE:1",
+   "body": "R9 patch_contact M2_washer_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.04,
+   "cad_volume_cm3": 0.005,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 patch_contact M2x5_pan_REFERENCE:1",
+   "body": "R9 patch_contact M2x5_pan_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.28,
+   "cad_volume_cm3": 0.036,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 patch_contact RX_M2x4_REFERENCE:1",
+   "body": "ruthex RX-M2x4 supplier solid",
+   "rule": "steel/brass hardware",
+   "grams": 0.17,
+   "cad_volume_cm3": 0.021,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 patch_contact M2_solder_tag_ENVELOPE:1",
+   "body": "R9 patch_contact M2_solder_tag_ENVELOPE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.13,
+   "cad_volume_cm3": 0.017,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 clamp_r6 M2x8_-40_REFERENCE:1",
+   "body": "R9 clamp_r6 M2x8_-40_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.36,
+   "cad_volume_cm3": 0.045,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 clamp_r6 M2x8_-48_REFERENCE:1",
+   "body": "R9 clamp_r6 M2x8_-48_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.36,
+   "cad_volume_cm3": 0.045,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 clamp_r6 RX_M2x4_-40_REFERENCE:1",
+   "body": "ruthex RX-M2x4 supplier solid",
+   "rule": "steel/brass hardware",
+   "grams": 0.17,
+   "cad_volume_cm3": 0.021,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 clamp_r6 RX_M2x4_-48_REFERENCE:1",
+   "body": "ruthex RX-M2x4 supplier solid",
+   "rule": "steel/brass hardware",
+   "grams": 0.17,
+   "cad_volume_cm3": 0.021,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 3006_0_insert_REFERENCE:1",
+   "body": "R9 audio 3006_0_insert_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.22,
+   "cad_volume_cm3": 0.028,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 3006_0_M2x16_REFERENCE:1",
+   "body": "R9 audio 3006_0_M2x16_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.58,
+   "cad_volume_cm3": 0.073,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 3006_0_Pololu1974_SPACER_NOMINAL:1",
+   "body": "R9 audio 3006_0_Pololu1974_SPACER_NOMINAL - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.54,
+   "cad_volume_cm3": 0.068,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 3006_0_washer_REFERENCE:1",
+   "body": "R9 audio 3006_0_washer_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.04,
+   "cad_volume_cm3": 0.005,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 3006_1_insert_REFERENCE:1",
+   "body": "R9 audio 3006_1_insert_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.22,
+   "cad_volume_cm3": 0.028,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 3006_1_M2x16_REFERENCE:1",
+   "body": "R9 audio 3006_1_M2x16_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.58,
+   "cad_volume_cm3": 0.073,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 3006_1_Pololu1974_SPACER_NOMINAL:1",
+   "body": "R9 audio 3006_1_Pololu1974_SPACER_NOMINAL - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.54,
+   "cad_volume_cm3": 0.068,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 3006_1_washer_REFERENCE:1",
+   "body": "R9 audio 3006_1_washer_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.04,
+   "cad_volume_cm3": 0.005,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 3006_BOARD_INCOMPLETE / Open CASCADE STEP translator 7.9 1.1.1:1",
+   "body": "R9 audio 3006_BOARD_INCOMPLETE - DEVELOPMENT",
+   "rule": "small PCB / module",
+   "grams": 0.94,
+   "cad_volume_cm3": 0.494,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 3006_BOARD_INCOMPLETE / Open CASCADE STEP translator 7.9 1.1.2.1:1",
+   "body": "Body1",
+   "rule": "small PCB / module",
+   "grams": 0.0,
+   "cad_volume_cm3": 0.0,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 3006_BOARD_INCOMPLETE / Open CASCADE STEP translator 7.9 1.1.2.2:1",
+   "body": "Body1",
+   "rule": "small PCB / module",
+   "grams": 0.0,
+   "cad_volume_cm3": 0.0,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 3006_BOARD_INCOMPLETE / Open CASCADE STEP translator 7.9 1.1.2.3:1",
+   "body": "Body1",
+   "rule": "small PCB / module",
+   "grams": 0.0,
+   "cad_volume_cm3": 0.0,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 3006_BOARD_INCOMPLETE / Open CASCADE STEP translator 7.9 1.1.2.4:1",
+   "body": "Body1",
+   "rule": "small PCB / module",
+   "grams": 0.0,
+   "cad_volume_cm3": 0.0,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 3006_BOARD_INCOMPLETE / Open CASCADE STEP translator 7.9 1.1.2.5:1",
+   "body": "Body1",
+   "rule": "small PCB / module",
+   "grams": 0.0,
+   "cad_volume_cm3": 0.0,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 3006_BOARD_INCOMPLETE / Open CASCADE STEP translator 7.9 1.1.2.6:1",
+   "body": "Body1",
+   "rule": "small PCB / module",
+   "grams": 0.0,
+   "cad_volume_cm3": 0.0,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 3006_BOARD_INCOMPLETE / Open CASCADE STEP translator 7.9 1.1.2.7:1",
+   "body": "Body1",
+   "rule": "small PCB / module",
+   "grams": 0.0,
+   "cad_volume_cm3": 0.0,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 3006_BOARD_INCOMPLETE / Open CASCADE STEP translator 7.9 1.1.2.8:1",
+   "body": "Body1",
+   "rule": "small PCB / module",
+   "grams": 0.0,
+   "cad_volume_cm3": 0.0,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 3006_BOARD_INCOMPLETE / Open CASCADE STEP translator 7.9 1.1.2.9:1",
+   "body": "Body1",
+   "rule": "small PCB / module",
+   "grams": 0.02,
+   "cad_volume_cm3": 0.009,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 3006_BOARD_INCOMPLETE / Open CASCADE STEP translator 7.9 1.1.3:1",
+   "body": "Body1",
+   "rule": "small PCB / module",
+   "grams": 0.0,
+   "cad_volume_cm3": 0.002,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 3006_BOARD_INCOMPLETE / Open CASCADE STEP translator 7.9 1.1.4:1",
+   "body": "Body1",
+   "rule": "small PCB / module",
+   "grams": 0.0,
+   "cad_volume_cm3": 0.002,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 3006_BOARD_INCOMPLETE / Open CASCADE STEP translator 7.9 1.1.5:1",
+   "body": "Body1",
+   "rule": "small PCB / module",
+   "grams": 0.0,
+   "cad_volume_cm3": 0.002,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 3006_BOARD_INCOMPLETE / Open CASCADE STEP translator 7.9 1.1.6:1",
+   "body": "Body1",
+   "rule": "small PCB / module",
+   "grams": 0.0,
+   "cad_volume_cm3": 0.002,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 3006_BOARD_INCOMPLETE / Open CASCADE STEP translator 7.9 1.1.7:1",
+   "body": "Body1",
+   "rule": "small PCB / module",
+   "grams": 0.0,
+   "cad_volume_cm3": 0.002,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 3006_BOARD_INCOMPLETE / Open CASCADE STEP translator 7.9 1.1.8:1",
+   "body": "Body1",
+   "rule": "small PCB / module",
+   "grams": 0.0,
+   "cad_volume_cm3": 0.002,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 3006_BOARD_INCOMPLETE / Open CASCADE STEP translator 7.9 1.1.9:1",
+   "body": "Body1",
+   "rule": "small PCB / module",
+   "grams": 0.0,
+   "cad_volume_cm3": 0.002,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 3006_JP1_HEADER_LIBRARY_REFERENCE:1",
+   "body": "R9 audio 3006_JP1_HEADER_LIBRARY_REFERENCE - DEVELOPMENT",
+   "rule": "small PCB / module",
+   "grams": 0.26,
+   "cad_volume_cm3": 0.138,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 3006_X1_724_FAMILY_ENVELOPE_NOT_EXACT:1",
+   "body": "R9 audio 3006_X1_724_FAMILY_ENVELOPE_NOT_EXACT - DEVELOPMENT",
+   "rule": "small PCB / module",
+   "grams": 0.89,
+   "cad_volume_cm3": 0.469,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 4438_0_insert_REFERENCE:1",
+   "body": "R9 audio 4438_0_insert_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.22,
+   "cad_volume_cm3": 0.028,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 4438_0_M2x6_REFERENCE:1",
+   "body": "R9 audio 4438_0_M2x6_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.33,
+   "cad_volume_cm3": 0.042,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 4438_0_washer_REFERENCE:1",
+   "body": "R9 audio 4438_0_washer_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.04,
+   "cad_volume_cm3": 0.005,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 4438_1_insert_REFERENCE:1",
+   "body": "R9 audio 4438_1_insert_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.22,
+   "cad_volume_cm3": 0.028,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 4438_1_M2x6_REFERENCE:1",
+   "body": "R9 audio 4438_1_M2x6_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.33,
+   "cad_volume_cm3": 0.042,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 4438_1_washer_REFERENCE:1",
+   "body": "R9 audio 4438_1_washer_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.04,
+   "cad_volume_cm3": 0.005,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 4438_BOARD_XY_ASSUMED_THICKNESS:1",
+   "body": "R9 audio 4438_BOARD_XY_ASSUMED_THICKNESS - DEVELOPMENT",
+   "rule": "small PCB / module",
+   "grams": 1.33,
+   "cad_volume_cm3": 0.698,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 4438_CONN3_SH4_LIBRARY_REFERENCE:1",
+   "body": "R9 audio 4438_CONN3_SH4_LIBRARY_REFERENCE - DEVELOPMENT",
+   "rule": "small PCB / module",
+   "grams": 0.08,
+   "cad_volume_cm3": 0.044,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 audio 4438_CONN4_SH4_LIBRARY_REFERENCE:1",
+   "body": "R9 audio 4438_CONN4_SH4_LIBRARY_REFERENCE - DEVELOPMENT",
+   "rule": "small PCB / module",
+   "grams": 0.08,
+   "cad_volume_cm3": 0.044,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 converter insert_0_REFERENCE:1",
+   "body": "R9 converter insert_0_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.22,
+   "cad_volume_cm3": 0.028,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 converter insert_1_REFERENCE:1",
+   "body": "R9 converter insert_1_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.22,
+   "cad_volume_cm3": 0.028,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 converter M2x5_0_REFERENCE:1",
+   "body": "R9 converter M2x5_0_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.3,
+   "cad_volume_cm3": 0.038,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 converter M2x5_1_REFERENCE:1",
+   "body": "R9 converter M2x5_1_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.3,
+   "cad_volume_cm3": 0.038,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 converter official_converter_REFERENCE:1",
+   "body": "R9 converter official_converter_REFERENCE - DEVELOPMENT",
+   "rule": "small PCB / module",
+   "grams": 1.8,
+   "cad_volume_cm3": 0.945,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 converter washer_0_REFERENCE:1",
+   "body": "R9 converter washer_0_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.03,
+   "cad_volume_cm3": 0.004,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "R9 converter washer_1_REFERENCE:1",
+   "body": "R9 converter washer_1_REFERENCE - DEVELOPMENT",
+   "rule": "steel/brass hardware",
+   "grams": 0.03,
+   "cad_volume_cm3": 0.004,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "CMS2850 exact supplier nominal REFERENCE - fit unverified:1",
+   "body": "Body1",
+   "rule": "speaker, estimate",
+   "grams": 6.0,
+   "cad_volume_cm3": 1.706,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "P0163 M2.5x10 screw -38 -24 CANDIDATE REFERENCE:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 0.57,
+   "cad_volume_cm3": 0.072,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "P0163 M2.5 supplied washer -38 -24 CANDIDATE REFERENCE:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 0.12,
+   "cad_volume_cm3": 0.015,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "P0163 M2.5x10 screw -38 24 CANDIDATE REFERENCE:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 0.57,
+   "cad_volume_cm3": 0.072,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "P0163 M2.5 supplied washer -38 24 CANDIDATE REFERENCE:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 0.12,
+   "cad_volume_cm3": 0.015,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "P0163 M2.5x10 screw 38 -24 CANDIDATE REFERENCE:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 0.57,
+   "cad_volume_cm3": 0.072,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "P0163 M2.5 supplied washer 38 -24 CANDIDATE REFERENCE:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 0.12,
+   "cad_volume_cm3": 0.015,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "P0163 M2.5x10 screw 38 24 CANDIDATE REFERENCE:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 0.57,
+   "cad_volume_cm3": 0.072,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "P0163 M2.5 supplied washer 38 24 CANDIDATE REFERENCE:1",
+   "body": "Body1",
+   "rule": "steel/brass hardware",
+   "grams": 0.12,
+   "cad_volume_cm3": 0.015,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "Removable ESP32 deck keeper:1",
+   "body": "Body1",
+   "rule": "printed PLA (solid-ish: slicer grams in PRINT_ORDER.csv exceed solid volume)",
+   "grams": 0.79,
+   "cad_volume_cm3": 0.638,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "Captured Left split deck:1",
+   "body": "CNC Kitchen supplier - Left split deck, M3 retaining insert",
+   "rule": "steel/brass hardware",
+   "grams": 0.16,
+   "cad_volume_cm3": 0.02,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "Captured Right split deck:1",
+   "body": "CNC Kitchen supplier - Right split deck, M3 retaining insert",
+   "rule": "steel/brass hardware",
+   "grams": 0.16,
+   "cad_volume_cm3": 0.02,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "Pig YD Board outline gauge - scheduled thickness:1",
+   "body": "Body1",
+   "rule": "ESP32-S3 board",
+   "grams": 6.0,
+   "cad_volume_cm3": 2.555,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "Pig YD USB1 - VCC-GND embedded receptacle:1",
+   "body": "Body1",
+   "rule": "USB-C receptacle",
+   "grams": 1.0,
+   "cad_volume_cm3": 0.116,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "Pig YD USB2 - VCC-GND embedded receptacle:1",
+   "body": "Body1",
+   "rule": "USB-C receptacle",
+   "grams": 1.0,
+   "cad_volume_cm3": 0.116,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "Pig YD antenna envelope:1",
+   "body": "Body1",
+   "rule": "antenna",
+   "grams": 0.5,
+   "cad_volume_cm3": 0.41,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "Pig YD header_tail_1 envelope:1",
+   "body": "Body1",
+   "rule": "pin header",
+   "grams": 1.5,
+   "cad_volume_cm3": 0.497,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "Pig YD header_tail_2 envelope:1",
+   "body": "Body1",
+   "rule": "pin header",
+   "grams": 1.5,
+   "cad_volume_cm3": 0.497,
+   "inertia_from": "mesh"
+  },
+  {
+   "link": "torso",
+   "occurrence": "(allowance)",
+   "body": "wiring and leads",
+   "rule": "estimate",
+   "grams": 60.0,
+   "cad_volume_cm3": null,
+   "inertia_from": "box"
+  }
+ ]
+}

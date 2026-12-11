@@ -1,0 +1,60 @@
+{
+ "name": "rock",
+ "loop": true,
+ "relative_to_neutral": true,
+ "notes": "body dips 4 mm and rocks 10 mm forward and back, hooves planted",
+ "frames": [
+  {
+   "t": 0,
+   "pose": {
+    "FL_hip": 5.25,
+    "FL_knee": -11.0,
+    "FR_hip": 5.25,
+    "FR_knee": -11.0,
+    "RL_hip": 5.75,
+    "RL_knee": -10.75,
+    "RR_hip": 5.75,
+    "RR_knee": -10.75
+   }
+  },
+  {
+   "t": 0.8,
+   "pose": {
+    "FL_hip": 12.5,
+    "FL_knee": -14.0,
+    "FR_hip": 12.5,
+    "FR_knee": -14.0,
+    "RL_hip": 9.25,
+    "RL_knee": -6.5,
+    "RR_hip": 9.25,
+    "RR_knee": -6.5
+   }
+  },
+  {
+   "t": 2.4,
+   "pose": {
+    "FL_hip": -3.25,
+    "FL_knee": -5.0,
+    "FR_hip": -3.25,
+    "FR_knee": -5.0,
+    "RL_hip": 1.0,
+    "RL_knee": -12.5,
+    "RR_hip": 1.0,
+    "RR_knee": -12.5
+   }
+  },
+  {
+   "t": 3.2,
+   "pose": {
+    "FL_hip": 5.25,
+    "FL_knee": -11.0,
+    "FR_hip": 5.25,
+    "FR_knee": -11.0,
+    "RL_hip": 5.75,
+    "RL_knee": -10.75,
+    "RR_hip": 5.75,
+    "RR_knee": -10.75
+   }
+  }
+ ]
+}

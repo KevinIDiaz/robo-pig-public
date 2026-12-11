@@ -1,0 +1,73 @@
+{
+ "name": "pet_lie",
+ "loop": false,
+ "relative_to_neutral": false,
+ "notes": "touch reaction while lying: front hooves knead slowly in turn (6 deg), body stays down",
+ "frames": [
+  {
+   "t": 0,
+   "pose": {
+    "RL_hip": 26.75,
+    "RL_knee": -15.75,
+    "FL_hip": -36.75,
+    "FL_knee": 10.5,
+    "RR_hip": 26.75,
+    "RR_knee": -15.75,
+    "FR_hip": -36.75,
+    "FR_knee": 10.5
+   }
+  },
+  {
+   "t": 0.9,
+   "pose": {
+    "RL_hip": 26.75,
+    "RL_knee": -15.75,
+    "FL_hip": -36.75,
+    "FL_knee": 4.5,
+    "RR_hip": 26.75,
+    "RR_knee": -15.75,
+    "FR_hip": -36.75,
+    "FR_knee": 10.5
+   }
+  },
+  {
+   "t": 1.8,
+   "pose": {
+    "RL_hip": 26.75,
+    "RL_knee": -15.75,
+    "FL_hip": -36.75,
+    "FL_knee": 10.5,
+    "RR_hip": 26.75,
+    "RR_knee": -15.75,
+    "FR_hip": -36.75,
+    "FR_knee": 4.5
+   }
+  },
+  {
+   "t": 2.7,
+   "pose": {
+    "RL_hip": 26.75,
+    "RL_knee": -15.75,
+    "FL_hip": -36.75,
+    "FL_knee": 4.5,
+    "RR_hip": 26.75,
+    "RR_knee": -15.75,
+    "FR_hip": -36.75,
+    "FR_knee": 10.5
+   }
+  },
+  {
+   "t": 3.6,
+   "pose": {
+    "RL_hip": 26.75,
+    "RL_knee": -15.75,
+    "FL_hip": -36.75,
+    "FL_knee": 10.5,
+    "RR_hip": 26.75,
+    "RR_knee": -15.75,
+    "FR_hip": -36.75,
+    "FR_knee": 10.5
+   }
+  }
+ ]
+}

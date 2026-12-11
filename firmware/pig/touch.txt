@@ -1,0 +1,7 @@
+press 1400
+release 700
+hold 80
+react look
+amp 150
+secs 2.0
+body 1.5

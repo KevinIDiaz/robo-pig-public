@@ -1,0 +1,462 @@
+{
+ "name": "stand_up",
+ "loop": false,
+ "notes": "reverse of lie_down: rises and steps the legs back in",
+ "frames": [
+  {
+   "t": 0.0,
+   "pose": {
+    "RL_hip": 26.75,
+    "RL_knee": -15.75,
+    "FL_hip": -36.75,
+    "FL_knee": 10.5,
+    "RR_hip": 26.75,
+    "RR_knee": -15.75,
+    "FR_hip": -36.75,
+    "FR_knee": 10.5
+   }
+  },
+  {
+   "t": 1.5,
+   "pose": {
+    "RL_hip": 25.0,
+    "RL_knee": -14.0,
+    "FL_hip": -36.75,
+    "FL_knee": 10.5,
+    "RR_hip": 25.0,
+    "RR_knee": -14.0,
+    "FR_hip": -36.75,
+    "FR_knee": 10.5
+   }
+  },
+  {
+   "t": 1.8,
+   "pose": {
+    "RL_hip": 25.0,
+    "RL_knee": -14.0,
+    "FL_hip": -36.75,
+    "FL_knee": 10.5,
+    "RR_hip": 25.0,
+    "RR_knee": -14.0,
+    "FR_hip": -36.75,
+    "FR_knee": 10.5
+   }
+  },
+  {
+   "t": 2.025,
+   "pose": {
+    "RL_hip": 25.0,
+    "RL_knee": -14.0,
+    "FL_hip": -36.75,
+    "FL_knee": 10.5,
+    "RR_hip": 25.0,
+    "RR_knee": -14.0,
+    "FR_hip": -27.5,
+    "FR_knee": -12.75
+   }
+  },
+  {
+   "t": 2.385,
+   "pose": {
+    "RL_hip": 25.0,
+    "RL_knee": -14.0,
+    "FL_hip": -36.75,
+    "FL_knee": 10.5,
+    "RR_hip": 25.0,
+    "RR_knee": -14.0,
+    "FR_hip": -11.5,
+    "FR_knee": -25.25
+   }
+  },
+  {
+   "t": 2.7,
+   "pose": {
+    "RL_hip": 25.0,
+    "RL_knee": -14.0,
+    "FL_hip": -36.75,
+    "FL_knee": 10.5,
+    "RR_hip": 25.0,
+    "RR_knee": -14.0,
+    "FR_hip": -8.25,
+    "FR_knee": -14.75
+   }
+  },
+  {
+   "t": 3.0,
+   "pose": {
+    "RL_hip": 25.0,
+    "RL_knee": -14.0,
+    "FL_hip": -36.75,
+    "FL_knee": 10.5,
+    "RR_hip": 25.0,
+    "RR_knee": -14.0,
+    "FR_hip": -8.25,
+    "FR_knee": -14.75
+   }
+  },
+  {
+   "t": 3.225,
+   "pose": {
+    "RL_hip": 25.0,
+    "RL_knee": -14.0,
+    "FL_hip": -36.75,
+    "FL_knee": 10.5,
+    "RR_hip": 30.5,
+    "RR_knee": -21.5,
+    "FR_hip": -8.25,
+    "FR_knee": -14.75
+   }
+  },
+  {
+   "t": 3.585,
+   "pose": {
+    "RL_hip": 25.0,
+    "RL_knee": -14.0,
+    "FL_hip": -36.75,
+    "FL_knee": 10.5,
+    "RR_hip": 29.75,
+    "RR_knee": -23.25,
+    "FR_hip": -8.25,
+    "FR_knee": -14.75
+   }
+  },
+  {
+   "t": 3.9,
+   "pose": {
+    "RL_hip": 25.0,
+    "RL_knee": -14.0,
+    "FL_hip": -36.75,
+    "FL_knee": 10.5,
+    "RR_hip": 23.25,
+    "RR_knee": -14.75,
+    "FR_hip": -8.25,
+    "FR_knee": -14.75
+   }
+  },
+  {
+   "t": 4.2,
+   "pose": {
+    "RL_hip": 25.0,
+    "RL_knee": -14.0,
+    "FL_hip": -36.75,
+    "FL_knee": 10.5,
+    "RR_hip": 23.25,
+    "RR_knee": -14.75,
+    "FR_hip": -8.25,
+    "FR_knee": -14.75
+   }
+  },
+  {
+   "t": 4.425,
+   "pose": {
+    "RL_hip": 25.0,
+    "RL_knee": -14.0,
+    "FL_hip": -27.5,
+    "FL_knee": -12.75,
+    "RR_hip": 23.25,
+    "RR_knee": -14.75,
+    "FR_hip": -8.25,
+    "FR_knee": -14.75
+   }
+  },
+  {
+   "t": 4.785,
+   "pose": {
+    "RL_hip": 25.0,
+    "RL_knee": -14.0,
+    "FL_hip": -11.5,
+    "FL_knee": -25.25,
+    "RR_hip": 23.25,
+    "RR_knee": -14.75,
+    "FR_hip": -8.25,
+    "FR_knee": -14.75
+   }
+  },
+  {
+   "t": 5.1,
+   "pose": {
+    "RL_hip": 25.0,
+    "RL_knee": -14.0,
+    "FL_hip": -8.25,
+    "FL_knee": -14.75,
+    "RR_hip": 23.25,
+    "RR_knee": -14.75,
+    "FR_hip": -8.25,
+    "FR_knee": -14.75
+   }
+  },
+  {
+   "t": 5.4,
+   "pose": {
+    "RL_hip": 25.0,
+    "RL_knee": -14.0,
+    "FL_hip": -8.25,
+    "FL_knee": -14.75,
+    "RR_hip": 23.25,
+    "RR_knee": -14.75,
+    "FR_hip": -8.25,
+    "FR_knee": -14.75
+   }
+  },
+  {
+   "t": 5.625,
+   "pose": {
+    "RL_hip": 30.5,
+    "RL_knee": -21.5,
+    "FL_hip": -8.25,
+    "FL_knee": -14.75,
+    "RR_hip": 23.25,
+    "RR_knee": -14.75,
+    "FR_hip": -8.25,
+    "FR_knee": -14.75
+   }
+  },
+  {
+   "t": 5.985,
+   "pose": {
+    "RL_hip": 29.75,
+    "RL_knee": -23.25,
+    "FL_hip": -8.25,
+    "FL_knee": -14.75,
+    "RR_hip": 23.25,
+    "RR_knee": -14.75,
+    "FR_hip": -8.25,
+    "FR_knee": -14.75
+   }
+  },
+  {
+   "t": 6.3,
+   "pose": {
+    "RL_hip": 23.25,
+    "RL_knee": -14.75,
+    "FL_hip": -8.25,
+    "FL_knee": -14.75,
+    "RR_hip": 23.25,
+    "RR_knee": -14.75,
+    "FR_hip": -8.25,
+    "FR_knee": -14.75
+   }
+  },
+  {
+   "t": 7.8,
+   "pose": {
+    "RL_hip": 10.5,
+    "RL_knee": 6.25,
+    "FL_hip": -18.0,
+    "FL_knee": 8.75,
+    "RR_hip": 10.5,
+    "RR_knee": 6.25,
+    "FR_hip": -18.0,
+    "FR_knee": 8.75
+   }
+  },
+  {
+   "t": 8.1,
+   "pose": {
+    "RL_hip": 10.5,
+    "RL_knee": 6.25,
+    "FL_hip": -18.0,
+    "FL_knee": 8.75,
+    "RR_hip": 10.5,
+    "RR_knee": 6.25,
+    "FR_hip": -18.0,
+    "FR_knee": 8.75
+   }
+  },
+  {
+   "t": 8.325,
+   "pose": {
+    "RL_hip": 10.5,
+    "RL_knee": 6.25,
+    "FL_hip": -18.0,
+    "FL_knee": 8.75,
+    "RR_hip": 10.5,
+    "RR_knee": 6.25,
+    "FR_hip": -9.25,
+    "FR_knee": -12.5
+   }
+  },
+  {
+   "t": 8.685,
+   "pose": {
+    "RL_hip": 10.5,
+    "RL_knee": 6.25,
+    "FL_hip": -18.0,
+    "FL_knee": 8.75,
+    "RR_hip": 10.5,
+    "RR_knee": 6.25,
+    "FR_hip": -8.25,
+    "FR_knee": -13.25
+   }
+  },
+  {
+   "t": 9.0,
+   "pose": {
+    "RL_hip": 10.5,
+    "RL_knee": 6.25,
+    "FL_hip": -18.0,
+    "FL_knee": 8.75,
+    "RR_hip": 10.5,
+    "RR_knee": 6.25,
+    "FR_hip": -17.75,
+    "FR_knee": 9.0
+   }
+  },
+  {
+   "t": 9.3,
+   "pose": {
+    "RL_hip": 10.5,
+    "RL_knee": 6.25,
+    "FL_hip": -18.0,
+    "FL_knee": 8.75,
+    "RR_hip": 10.5,
+    "RR_knee": 6.25,
+    "FR_hip": -17.75,
+    "FR_knee": 9.0
+   }
+  },
+  {
+   "t": 9.525,
+   "pose": {
+    "RL_hip": 10.5,
+    "RL_knee": 6.25,
+    "FL_hip": -18.0,
+    "FL_knee": 8.75,
+    "RR_hip": 22.0,
+    "RR_knee": -12.5,
+    "FR_hip": -17.75,
+    "FR_knee": 9.0
+   }
+  },
+  {
+   "t": 9.885,
+   "pose": {
+    "RL_hip": 10.5,
+    "RL_knee": 6.25,
+    "FL_hip": -18.0,
+    "FL_knee": 8.75,
+    "RR_hip": 20.5,
+    "RR_knee": -15.25,
+    "FR_hip": -17.75,
+    "FR_knee": 9.0
+   }
+  },
+  {
+   "t": 10.2,
+   "pose": {
+    "RL_hip": 10.5,
+    "RL_knee": 6.25,
+    "FL_hip": -18.0,
+    "FL_knee": 8.75,
+    "RR_hip": 7.5,
+    "RR_knee": 4.75,
+    "FR_hip": -17.75,
+    "FR_knee": 9.0
+   }
+  },
+  {
+   "t": 10.5,
+   "pose": {
+    "RL_hip": 10.5,
+    "RL_knee": 6.25,
+    "FL_hip": -18.0,
+    "FL_knee": 8.75,
+    "RR_hip": 7.5,
+    "RR_knee": 4.75,
+    "FR_hip": -17.75,
+    "FR_knee": 9.0
+   }
+  },
+  {
+   "t": 10.725,
+   "pose": {
+    "RL_hip": 10.5,
+    "RL_knee": 6.25,
+    "FL_hip": -9.25,
+    "FL_knee": -12.5,
+    "RR_hip": 7.5,
+    "RR_knee": 4.75,
+    "FR_hip": -17.75,
+    "FR_knee": 9.0
+   }
+  },
+  {
+   "t": 11.085,
+   "pose": {
+    "RL_hip": 10.5,
+    "RL_knee": 6.25,
+    "FL_hip": -8.25,
+    "FL_knee": -13.25,
+    "RR_hip": 7.5,
+    "RR_knee": 4.75,
+    "FR_hip": -17.75,
+    "FR_knee": 9.0
+   }
+  },
+  {
+   "t": 11.4,
+   "pose": {
+    "RL_hip": 10.5,
+    "RL_knee": 6.25,
+    "FL_hip": -17.75,
+    "FL_knee": 9.0,
+    "RR_hip": 7.5,
+    "RR_knee": 4.75,
+    "FR_hip": -17.75,
+    "FR_knee": 9.0
+   }
+  },
+  {
+   "t": 11.7,
+   "pose": {
+    "RL_hip": 10.5,
+    "RL_knee": 6.25,
+    "FL_hip": -17.75,
+    "FL_knee": 9.0,
+    "RR_hip": 7.5,
+    "RR_knee": 4.75,
+    "FR_hip": -17.75,
+    "FR_knee": 9.0
+   }
+  },
+  {
+   "t": 11.925,
+   "pose": {
+    "RL_hip": 22.0,
+    "RL_knee": -12.5,
+    "FL_hip": -17.75,
+    "FL_knee": 9.0,
+    "RR_hip": 7.5,
+    "RR_knee": 4.75,
+    "FR_hip": -17.75,
+    "FR_knee": 9.0
+   }
+  },
+  {
+   "t": 12.285,
+   "pose": {
+    "RL_hip": 20.5,
+    "RL_knee": -15.25,
+    "FL_hip": -17.75,
+    "FL_knee": 9.0,
+    "RR_hip": 7.5,
+    "RR_knee": 4.75,
+    "FR_hip": -17.75,
+    "FR_knee": 9.0
+   }
+  },
+  {
+   "t": 12.6,
+   "pose": {
+    "FL_hip": -17.75,
+    "FL_knee": 9.0,
+    "FR_hip": -17.75,
+    "FR_knee": 9.0,
+    "RL_hip": 7.5,
+    "RL_knee": 4.75,
+    "RR_hip": 7.5,
+    "RR_knee": 4.75
+   }
+  }
+ ]
+}

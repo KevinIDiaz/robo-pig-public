@@ -1,0 +1,1 @@
+Sending this file to the pig turns radio updates off and makes its drive editable over USB again.

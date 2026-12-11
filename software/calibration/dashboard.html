@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Servo calibration</title>
+<style>
+/* Bench instrument: one servo on the bench, big readout, big STOP. Works offline (Chrome/Edge Web Serial). */
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#161616);--card:light-dark(#fff,#222);--ink:light-dark(#111,#eee);--mute:light-dark(#666,#aaa);--line:light-dark(#d8d8d4,#3a3a3a);--go:#1f8a4c;--warn:#c0392b;--acc:#ffe600}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,Segoe UI,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+h1{font-size:22px;margin:0 auto 0 0}
+button{font:inherit;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid #3a7bd5}
+button:disabled{opacity:.45;cursor:not-allowed}
+#stop{background:var(--warn);color:#fff;border:0;font-weight:700;font-size:20px;min-width:180px}
+#conn.on{background:var(--go);color:#fff;border:0}
+main{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;padding:16px 18px;max-width:1240px;margin:0 auto}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.sel{background:light-dark(#fff6b0,#3a3500)}tr{cursor:pointer}
+.big{font-size:clamp(40px,7vw,72px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+input[type=range]{width:100%;height:44px}
+select,input[type=number],input[type=text]{font:inherit;min-height:44px;padding:0 8px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.lim{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.lim div{background:var(--bg);border-radius:6px;padding:8px}.lim b{display:block;font-size:22px}
+#log{height:150px;overflow:auto;font:13px/1.4 Consolas,monospace;background:var(--bg);border-radius:6px;padding:8px;white-space:pre-wrap}
+.mute{color:var(--mute);font-size:14px}.warn{color:var(--warn);font-weight:700}
+ol{margin:6px 0 0 18px;padding:0}li{margin-bottom:4px}
+</style></head><body>
+<header>
+<h1>Robo-Pig servo calibration</h1>
+<button id="conn">Connect board</button>
+<button id="stop" disabled>STOP (Space)</button>
+</header>
+<main>
+<section class="card">
+<b>Leg joints</b> <span class="mute">set each joint's PCA channel, then click a joint to select it</span>
+<table id="tbl"><thead><tr><th>Joint</th><th>PCA ch</th><th class="n">Back</th><th class="n">Neutral</th><th class="n">Fwd</th></tr></thead><tbody></tbody></table>
+<p class="warn" id="dup"></p>
+<div class="row"><button id="exp">Copy calibration JSON</button><button id="dl">Save .json</button></div>
+<div class="row"><input id="imp" type="text" placeholder="Paste JSON here to load" style="flex:1"><button id="load">Load</button></div>
+<p class="mute">Values are saved in this browser as you go. Save the .json into <code>software/calibration/</code> when done.</p>
+</section>
+<section class="card">
+<div class="row" style="justify-content:space-between"><b id="title">No servo selected</b><span class="mute" id="state">Not connected</span></div>
+<div class="big" id="us">—</div><div class="mute" id="deg">pulse in microseconds (≈ degrees)</div>
+<input id="slider" type="range" min="500" max="2500" step="5" value="1500" disabled aria-label="Target pulse">
+<div class="row" id="jog"></div>
+<div class="row"><label>Speed <select id="speed"><option value="80">slow (≈7°/s)</option><option value="150" selected>normal (≈13°/s)</option><option value="300">fast (≈27°/s)</option></select></label>
+<button id="rel" disabled>Release servo (limp)</button></div>
+<div class="lim"><div>Back limit<b id="lb">—</b><button class="setl" data-k="back" disabled>Record back</button></div>
+<div>Neutral<b id="ln">—</b><button class="setl" data-k="neutral" disabled>Record neutral</button></div>
+<div>Forward limit<b id="lf">—</b><button class="setl" data-k="fwd" disabled>Record forward</button></div></div>
+<div class="row"><button id="sweep" disabled>Test sweep back ↔ forward</button><label>cycles <input id="cyc" type="number" min="1" max="10" value="2" style="width:70px"></label></div>
+<details open><summary><b>How to calibrate one joint</b></summary><ol>
+<li>Leg free to move, nothing near it. 8 A UBEC on 6.0 V (metered). Hand near STOP and the UBEC rocker.</li>
+<li>Set each joint's <b>PCA ch</b> to the channel it is plugged into. Then click the joint and press <b>Go to 1500</b>. It jumps to centre once; after that every move is slow.</li>
+<li>Jog toward the back in small steps until the joint reaches its real end (frame, stop or full travel). Back off 2–3 steps. <b>Record back.</b></li>
+<li>Do the same forward. <b>Record forward.</b> Set the standing pose, <b>Record neutral.</b></li>
+<li><b>Test sweep</b>: it moves slowly back ↔ forward. Watch for stalls, buzzing or rubbing. STOP if anything sounds wrong.</li>
+<li><b>Release</b>, next servo. If a servo buzzes while held still, it is pushing against something: STOP and widen the margin.</li></ol></details>
+<div id="log" aria-live="polite"></div>
+</section>
+</main>
+<script>
+{
+const NAMES=['FL hip','FL knee','FR hip','FR knee','RL hip','RL knee','RR hip','RR knee'];
+const KEY='robopig-calibration-v2';
+let cal={};try{cal=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){cal={}}
+let port=null,writer=null,sel=null,pos=null,beat=null;
+const $=id=>document.getElementById(id);
+const log=t=>{const l=$('log');l.textContent+=t+'\n';l.scrollTop=l.scrollHeight};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cal))}catch(e){}};
+const deg=us=>((us-500)*180/2000).toFixed(0);
+const J=j=>(cal[j]=cal[j]||{joint:NAMES[j],ch:j});
+function table(){
+  $('tbl').tBodies[0].innerHTML=NAMES.map((n,i)=>{const c=J(i);const opts=Array.from({length:16},(_,k)=>`<option value="${k}"${k===c.ch?' selected':''}>${k}</option>`).join('');
+    return `<tr data-j="${i}" class="${i===sel?'sel':''}"><td>${n}</td><td><select class="chs" data-j="${i}" aria-label="PCA channel for ${n}">${opts}</select></td><td class="n">${c.back??'—'}</td><td class="n">${c.neutral??'—'}</td><td class="n">${c.fwd??'—'}</td></tr>`}).join('');
+  const used={};let d='';for(let i=0;i<NAMES.length;i++){const ch=J(i).ch;if(used[ch]!==undefined)d=`Channel ${ch} is set for both ${NAMES[used[ch]]} and ${NAMES[i]}.`;used[ch]=i}
+  $('dup').textContent=d;
+}
+function panel(){
+  const c=sel===null?{}:J(sel);const on=!!writer&&sel!==null;
+  $('title').textContent=sel===null?'No joint selected':`${NAMES[sel]} on PCA channel ${J(sel).ch}`;
+  $('lb').textContent=c.back??'—';$('ln').textContent=c.neutral??'—';$('lf').textContent=c.fwd??'—';
+  for(const b of document.querySelectorAll('#jog button,.setl,#rel'))b.disabled=!on;
+  $('slider').disabled=!on||pos===null;
+  $('sweep').disabled=!on||pos===null||c.back==null||c.fwd==null;
+  for(const b of document.querySelectorAll('.setl'))b.disabled=!on||pos===null;
+}
+async function send(cmd){if(!writer)return;await writer.write(new TextEncoder().encode(cmd+'\n'))}
+async function connect(){
+  if(!('serial' in navigator)){log('This browser has no Web Serial. Use Chrome or Edge.');return}
+  try{port=await navigator.serial.requestPort();await port.open({baudRate:115200})}catch(e){log('Not connected: '+e.message);return}
+  writer=port.writable.getWriter();$('conn').classList.add('on');$('conn').textContent='Connected';$('stop').disabled=false;$('state').textContent='Connected, nothing moving';
+  beat=setInterval(()=>send('PING'),250);await send('STOP');panel();read();
+}
+async function read(){
+  const dec=new TextDecoder();let buf='';const r=port.readable.getReader();
+  try{while(true){const {value,done}=await r.read();if(done)break;buf+=dec.decode(value);let i;while((i=buf.indexOf('\n'))>=0){const line=buf.slice(0,i).trim();buf=buf.slice(i+1);onLine(line)}}}
+  catch(e){log('Serial closed: '+e.message)}finally{r.releaseLock();clearInterval(beat);writer=null;$('conn').classList.remove('on');$('conn').textContent='Connect board';$('stop').disabled=true;$('state').textContent='Not connected';panel()}
+}
+function onLine(l){
+  if(l.startsWith('POS ')){const [,ch,us]=l.split(' ');if(sel!==null&&+ch===J(sel).ch){pos=+us;$('us').textContent=us;$('deg').textContent=`µs  ≈ ${deg(+us)}°`}return}
+  if(l.startsWith('OK')||l.startsWith('ERR'))log(l);
+  if(l.includes('released')||l.startsWith('OK REL')){pos=null;$('us').textContent='limp';$('state').textContent='Released';panel()}
+  if(l.startsWith('OK SWEEP done'))$('state').textContent='Sweep finished';
+}
+async function select(j){sel=j;pos=null;$('us').textContent='—';await send('SEL '+J(j).ch);await send('SPEED '+$('speed').value);table();panel()}
+async function setUs(us){us=Math.max(500,Math.min(2500,Math.round(us)));await send('SET '+us);if(pos===null)pos=us;$('slider').value=us;$('state').textContent='Moving / holding';panel()}
+async function stopAll(){await send('STOP');pos=null;$('us').textContent='STOP';$('state').textContent='STOPPED: all released';panel()}
+$('jog').innerHTML=[['Go to 1500',0],['−50',-50],['−10',-10],['+10',10],['+50',50]].map(([t,d])=>`<button data-d="${d}" disabled>${t}</button>`).join('');
+$('jog').addEventListener('click',e=>{const d=+e.target.dataset.d;if(isNaN(d))return;setUs(d===0?1500:(pos??1500)+d)});
+$('tbl').addEventListener('click',e=>{if(e.target.closest('select'))return;const tr=e.target.closest('tr[data-j]');if(tr)select(+tr.dataset.j)});
+$('tbl').addEventListener('change',e=>{const s=e.target.closest('select.chs');if(!s)return;const j=+s.dataset.j;J(j).ch=+s.value;save();if(j===sel)select(j);else table();log(`${NAMES[j]} -> PCA channel ${s.value}`)});
+$('slider').addEventListener('change',e=>setUs(+e.target.value));
+$('speed').addEventListener('change',e=>send('SPEED '+e.target.value));
+$('rel').addEventListener('click',()=>send('REL'));
+$('stop').addEventListener('click',stopAll);
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&writer){e.preventDefault();stopAll()}});
+for(const b of document.querySelectorAll('.setl'))b.addEventListener('click',()=>{if(pos===null)return;J(sel)[b.dataset.k]=Math.round(pos);save();table();panel();log(`Recorded ${b.dataset.k} = ${Math.round(pos)} µs for ${NAMES[sel]} (ch ${J(sel).ch})`)});
+$('sweep').addEventListener('click',()=>{const c=J(sel);const a=Math.min(c.back,c.fwd),b=Math.max(c.back,c.fwd);send(`SWEEP ${c.back} ${c.fwd} ${Math.max(1,Math.min(10,+$('cyc').value||2))}`);$('state').textContent=`Sweeping ${a}–${b} µs`});
+const json=()=>JSON.stringify({units:'microseconds',pulse_range:'500-2500 us = 0-180 deg nominal',joints:NAMES.map((n,i)=>J(i))},null,2);
+$('exp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(json());log('Copied calibration JSON')}catch(e){log(json())}});
+$('dl').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json()],{type:'application/json'}));a.download='servo_calibration.json';a.click()});
+$('load').addEventListener('click',()=>{try{const j=JSON.parse($('imp').value);const arr=j.joints||[];cal={};arr.forEach((c,i)=>cal[i]=c);save();table();panel();log('Loaded')}catch(e){log('That is not calibration JSON')}});
+$('conn').addEventListener('click',()=>{if(!writer)connect()});
+window.addEventListener('beforeunload',()=>{if(writer)send('STOP')});
+table();panel();log('Connect the calibration board with USB, then press Connect board.');
+}
+</script></body></html>

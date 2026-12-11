@@ -1,0 +1,5 @@
+# Robo-Pig controller settings (optional).
+# "direction" (default): the pig walks/turns the way the stick is pushed.
+# "any": cause-and-effect mode, any push in any direction = walk forward.
+ROBOPIG_STICK_MODE = "direction"
+# Do NOT add Wi-Fi settings: joining Wi-Fi moves the radio channel and the boards stop hearing each other.

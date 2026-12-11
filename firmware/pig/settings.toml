@@ -1,0 +1,8 @@
+# Robo-Pig pig board settings (CircuitPython reads this file at start-up).
+# "on" lets the controller move the legs. Anything else = legs never driven (safe for bench tests).
+ROBOPIG_MOTION = "on"
+# If pushing the stick forward makes the pig walk backward, uncomment the next line.
+# ROBOPIG_INVERT_Y = "1"
+# If pushing the stick left turns it right, uncomment the next line.
+# ROBOPIG_INVERT_X = "1"
+# Do NOT add Wi-Fi settings: joining Wi-Fi moves the radio channel and the boards stop hearing each other.

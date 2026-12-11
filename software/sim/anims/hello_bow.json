@@ -1,0 +1,86 @@
+{
+ "name": "hello_bow",
+ "loop": false,
+ "relative_to_neutral": true,
+ "notes": "front dips 14 mm and comes back up, twice",
+ "frames": [
+  {
+   "t": 0,
+   "pose": {
+    "FL_hip": 0,
+    "FL_knee": 0,
+    "FR_hip": 0,
+    "FR_knee": 0,
+    "RL_hip": 0,
+    "RL_knee": 0,
+    "RR_hip": 0,
+    "RR_knee": 0
+   }
+  },
+  {
+   "t": 0.6,
+   "pose": {
+    "FL_hip": 14.75,
+    "FL_knee": -31.5,
+    "FR_hip": 14.75,
+    "FR_knee": -31.5,
+    "RL_hip": 0.0,
+    "RL_knee": 0.0,
+    "RR_hip": 0.0,
+    "RR_knee": 0.0
+   }
+  },
+  {
+   "t": 1.1,
+   "pose": {
+    "FL_hip": 14.75,
+    "FL_knee": -31.5,
+    "FR_hip": 14.75,
+    "FR_knee": -31.5,
+    "RL_hip": 0.0,
+    "RL_knee": 0.0,
+    "RR_hip": 0.0,
+    "RR_knee": 0.0
+   }
+  },
+  {
+   "t": 1.7,
+   "pose": {
+    "FL_hip": 0,
+    "FL_knee": 0,
+    "FR_hip": 0,
+    "FR_knee": 0,
+    "RL_hip": 0,
+    "RL_knee": 0,
+    "RR_hip": 0,
+    "RR_knee": 0
+   }
+  },
+  {
+   "t": 2.3,
+   "pose": {
+    "FL_hip": 14.75,
+    "FL_knee": -31.5,
+    "FR_hip": 14.75,
+    "FR_knee": -31.5,
+    "RL_hip": 0.0,
+    "RL_knee": 0.0,
+    "RR_hip": 0.0,
+    "RR_knee": 0.0
+   }
+  },
+  {
+   "t": 2.8,
+   "pose": {
+    "FL_hip": 0,
+    "FL_knee": 0,
+    "FR_hip": 0,
+    "FR_knee": 0,
+    "RL_hip": 0,
+    "RL_knee": 0,
+    "RR_hip": 0,
+    "RR_knee": 0
+   }
+  }
+ ]
+}

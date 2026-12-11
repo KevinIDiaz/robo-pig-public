@@ -1,0 +1,56 @@
+{
+  "units": "microseconds",
+  "pulse_range": "500-2500 us = 0-180 deg nominal",
+  "joints": [
+    {
+      "joint": "FL hip",
+      "ch": 1,
+      "back": 2037,
+      "fwd": 1070
+    },
+    {
+      "joint": "FL knee",
+      "ch": 2,
+      "back": 1816,
+      "fwd": 1096
+    },
+    {
+      "joint": "FR hip",
+      "ch": 5,
+      "back": 1040,
+      "fwd": 1980
+    },
+    {
+      "joint": "FR knee",
+      "ch": 6,
+      "back": 1184,
+      "fwd": 1920
+    },
+    {
+      "joint": "RL hip",
+      "ch": 3,
+      "back": 1744,
+      "fwd": 951
+    },
+    {
+      "joint": "RL knee",
+      "ch": 4,
+      "back": 1930,
+      "fwd": 1179
+    },
+    {
+      "joint": "RR hip",
+      "ch": 7,
+      "back": 1219,
+      "fwd": 2051
+    },
+    {
+      "joint": "RR knee",
+      "ch": 8,
+      "back": 1162,
+      "fwd": 1900
+    }
+  ],
+  "power_injection_channel": 0,
+  "channel_note": "2026-12-09: UBEC 8 A second output pair on channel 0 power pins (signal pin empty); every servo moved up one channel (user decision)."
+}
