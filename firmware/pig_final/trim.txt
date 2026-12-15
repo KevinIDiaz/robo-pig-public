@@ -1,0 +1,4 @@
+FL_hip 97
+FR_hip -167
+RL_hip -89
+RR_hip 44

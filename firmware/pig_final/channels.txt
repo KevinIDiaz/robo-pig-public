@@ -1,0 +1,4 @@
+FR_hip 7
+FR_knee 8
+RR_hip 5
+RR_knee 6

@@ -45,6 +45,7 @@ This repository has **everything you need to build your own**: the code for both
 | Folder | What it is | Where it goes |
 | --- | --- | --- |
 | [`firmware/pig/`](firmware/pig/) | The program that runs on the pig | Copied onto the **pig** board |
+| [`firmware/pig_final/`](firmware/pig_final/) | The tuned program and settings on **our** finished pig (Dec 15), and what to re-measure before using it on yours | Reference, or your pig after calibration |
 | [`firmware/controller/`](firmware/controller/) | The program that runs on the controller | Copied onto the **controller** board |
 | [`software/radio_link/`](software/radio_link/) | PC tools: make pairing keys, send updates to the pig over the radio, head calibration page | Your PC |
 | [`software/calibration/`](software/calibration/) | Servo calibration rig (spare board + web page) to measure each servo's safe range | A spare ESP32 board + your PC |
@@ -441,6 +442,8 @@ In a command window in `software/radio_link/`, run `py -3 ota_push.py COM5 usb_e
 ---
 
 ## Using Robo-Pig
+
+**Print this:** the [one-page quick guide (PDF)](docs/QUICK_GUIDE.pdf) for the people who use the finished pig. On our finished pig the **triangle** port walks forward for 15 seconds (see [`firmware/pig_final/`](firmware/pig_final/)); the table below describes the general version.
 
 **Controls**
 
